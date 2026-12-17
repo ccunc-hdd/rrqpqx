@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食材验收与仓储系统 · 校园食材中段管控</title>
+<meta name="keywords" content="食材验收,食品安全快检,入库出库,库存盘点,效期预警,批次溯源,校园食安">
+<meta name="description" content="到货验收、快检、出入库领用、盘点效期、库房环境与批次溯源一条链：冷链未测温不能判合格、超标自动锁定、过期不得出库、批次可扫码追溯。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/theme-chalk/index.css">
+<script src="https://www.huidiandian.com/statics/main/plugins/vue/2.6.10/vue.min.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/index.js"></script>
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1f2d3d;background:#f7fafe;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:100;height:72px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e8eff9}
+.nav-in{max-width:1200px;margin:0 auto;height:72px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#1b5fbe}
+.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border:2px solid #fff;border-radius:3px}
+.nav-menu{display:flex;align-items:center;gap:6px}
+.nav-item{position:relative;padding:0 14px;height:72px;display:flex;align-items:center;font-size:14px;color:#3d4f63;cursor:pointer;transition:color .2s}
+.nav-item:hover{color:#1b5fbe}
+.nav-item .fa{margin-left:6px;font-size:11px;transition:transform .18s}
+.nav-item:hover .fa{transform:rotate(180deg)}
+.drop{position:absolute;top:72px;left:0;min-width:190px;background:#fff;border:1px solid #e8eff9;border-radius:10px;box-shadow:0 12px 30px rgba(27,95,190,.12);padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .2s}
+.nav-item:hover .drop{opacity:1;visibility:visible;transform:translateY(0)}
+.drop a{display:block;padding:9px 12px;border-radius:7px;font-size:13px;color:#3d4f63}
+.drop a:hover{background:#eef5ff;color:#1b5fbe}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:22px;font-size:14px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.btn-main{background:linear-gradient(135deg,#1b5fbe,#3d8fe0);color:#fff;box-shadow:0 8px 20px rgba(27,95,190,.24)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(27,95,190,.3)}
+.btn-ghost{background:#fff;border-color:#cfe0f5;color:#1b5fbe}
+.btn-ghost:hover{border-color:#1b5fbe;transform:translateY(-2px)}
+.hero{height:550px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0f3f8a 0%,#1b5fbe 42%,#3d8fe0 72%,#67c6e3 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.22),transparent 42%),radial-gradient(circle at 82% 78%,rgba(255,255,255,.16),transparent 46%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 88%)}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;height:100%;padding:0 24px;display:grid;grid-template-columns:54% 46%;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.16);color:#eaf4ff;font-size:12px;letter-spacing:.5px}
+.hero h1{color:#fff;font-size:44px;line-height:1.22;margin:18px 0 14px;letter-spacing:1px}
+.hero p{color:rgba(255,255,255,.9);font-size:15px;line-height:1.9;max-width:520px}
+.hero-btns{display:flex;gap:12px;margin-top:26px}
+.hero-btns .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+.hero-kpis{display:flex;gap:30px;margin-top:34px}
+.hero-kpi b{display:block;color:#fff;font-size:28px;font-weight:700;letter-spacing:.5px}
+.hero-kpi span{color:rgba(255,255,255,.78);font-size:12px}
+.hero-art{position:relative;height:380px}
+.hero-art svg{width:100%;height:100%}
+.sec{padding:78px 0}
+.sec-alt{background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-tag{display:inline-block;padding:5px 14px;border-radius:14px;background:#e8f2ff;color:#1b5fbe;font-size:12px;letter-spacing:1px}
+.sec-head h2{font-size:30px;margin:14px 0 10px;color:#16273b}
+.sec-head p{color:#6b7d92;font-size:14px}
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scene{display:flex;gap:16px;background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:22px;cursor:pointer;transition:all .22s;border-left:3px solid #e8eff9}
+.scene:hover{border-left-color:#1b5fbe;transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,95,190,.1)}
+.scene-no{font-size:26px;font-weight:800;color:#dbe8f9;line-height:1}
+.scene h3{font-size:16px;margin-bottom:8px;color:#16273b}
+.scene p{font-size:13px;color:#6b7d92;line-height:1.8}
+.cap{display:grid;grid-template-columns:22% 78%;gap:0;background:#fff;border:1px solid #e8eff9;border-radius:16px;overflow:hidden}
+.cap-side{background:#f7fbff;border-right:1px solid #e8eff9;padding:14px}
+.cap-tab{padding:14px 16px;border-radius:9px;font-size:14px;color:#4a5c70;cursor:pointer;margin-bottom:6px;transition:all .2s;border-left:3px solid transparent}
+.cap-tab.on{background:#eaf3ff;color:#1b5fbe;font-weight:600;border-left-color:#1b5fbe}
+.cap-body{padding:26px 30px;min-height:260px}
+.cap-body h3{font-size:20px;color:#16273b;margin-bottom:10px}
+.cap-body>p{color:#6b7d92;font-size:13px;line-height:1.9;margin-bottom:16px}
+.cap-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cap-item{background:#f7fbff;border:1px solid #eaf1fb;border-radius:9px;padding:12px 14px;font-size:13px;color:#3d4f63;line-height:1.7}
+.cap-item i{color:#1b5fbe;margin-right:6px}
+.pill-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:26px}
+.pill{padding:10px 22px;border-radius:22px;background:#fff;border:1px solid #dbe8f9;color:#4a5c70;font-size:14px;cursor:pointer;transition:all .2s}
+.pill.on{background:#1b5fbe;color:#fff;border-color:#1b5fbe;box-shadow:0 8px 18px rgba(27,95,190,.22)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role-card{background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:22px;transition:all .2s}
+.role-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(27,95,190,.1)}
+.role-card h3{font-size:16px;margin-bottom:12px;color:#16273b}
+.role-card li{list-style:none;font-size:13px;color:#6b7d92;line-height:2}
+.role-card li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3d8fe0;margin-right:9px;vertical-align:middle}
+.flow{display:grid;grid-template-columns:300px 1fr;gap:22px;background:#fff;border:1px solid #e8eff9;border-radius:16px;padding:24px}
+.steps{position:relative;padding-left:26px}
+.steps::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#e3edfa}
+.step{position:relative;padding:10px 0 18px;cursor:pointer}
+.step::before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;background:#dfeafa;border:2px solid #fff;box-shadow:0 0 0 2px #e3edfa;transition:all .25s}
+.step.on::before{background:#1b5fbe;box-shadow:0 0 0 2px #bcd8f8}
+.step b{font-size:14px;color:#16273b}
+.step span{display:block;font-size:12px;color:#7d8fa3;margin-top:4px}
+.demo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.demo-head b{font-size:15px;color:#16273b}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid #dbe8f9;background:#fff;color:#1b5fbe;cursor:pointer}
+.mini-table{width:100%;border-collapse:collapse;font-size:12px}
+.mini-table th{background:#f2f8ff;color:#4a5c70;font-weight:600;padding:10px;text-align:left;border-bottom:1px solid #e8eff9}
+.mini-table td{padding:10px;border-bottom:1px solid #f2f6fc;color:#4a5c70}
+.mini-table tr.hot td{background:#fff8f2}
+.tagx{display:inline-block;padding:2px 8px;border-radius:9px;font-size:11px;background:#eef5ff;color:#1b5fbe}
+.tagx.warn{background:#fff4e2;color:#c07a00}
+.tagx.bad{background:#ffecec;color:#d64545}
+.demo-stat{display:flex;gap:26px;margin-bottom:14px}
+.demo-stat div{font-size:12px;color:#7d8fa3}
+.demo-stat b{display:block;font-size:20px;color:#1b5fbe}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end}
+.tier{background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:24px;cursor:pointer;transition:all .24s}
+.tier:nth-child(1){min-height:230px}.tier:nth-child(2){min-height:270px}.tier:nth-child(3){min-height:310px;border-color:#bcd8f8;box-shadow:0 12px 30px rgba(27,95,190,.1)}
+.tier:hover{transform:translateY(-4px)}
+.tier .ic{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tier h3{font-size:17px;color:#16273b;margin-bottom:10px}
+.tier p{font-size:13px;color:#6b7d92;line-height:1.8}
+.tier .more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #e3edfa;font-size:12px;color:#1b5fbe;line-height:1.8}
+.tier.open .more{display:block}
+.lib-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lib{background:#fff;border:1px solid #e8eff9;border-radius:12px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s}
+.lib:hover{transform:translateY(-3px);border-color:#bcd8f8;box-shadow:0 12px 24px rgba(27,95,190,.1)}
+.lib i{font-size:20px;color:#1b5fbe}
+.lib h4{font-size:13px;margin:10px 0 6px;color:#16273b}
+.lib p{font-size:11px;color:#7d8fa3;line-height:1.7}
+.bound{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bound div{background:#fff;border:1px solid #e8eff9;border-radius:12px;padding:20px}
+.bound h4{font-size:14px;color:#16273b;margin-bottom:8px}
+.bound p{font-size:12px;color:#6b7d92;line-height:1.9}
+.notice-bar{margin-top:18px;background:#eef5ff;border:1px solid #d6e6fb;border-radius:12px;padding:16px 20px;font-size:12px;color:#3d5f8a;line-height:1.9}
+.footer{background:#0f2743;color:#a8bdd6;padding:52px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot-grid h4{color:#fff;font-size:14px;margin-bottom:14px}
+.foot-grid a{display:block;font-size:12px;line-height:2.2;color:#a8bdd6}
+.foot-grid a:hover{color:#fff}
+.foot-brand{font-size:16px;color:#fff;font-weight:600;margin-bottom:10px}
+.foot-desc{font-size:12px;line-height:1.9;color:#8fa8c4;max-width:300px}
+.copy{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#7d97b6;display:flex;justify-content:space-between}
+.totop{position:fixed;right:26px;bottom:30px;width:44px;height:44px;border-radius:50%;background:#1b5fbe;color:#fff;border:0;cursor:pointer;opacity:0;visibility:hidden;transition:all .25s;box-shadow:0 10px 24px rgba(27,95,190,.3)}
+.totop.show{opacity:1;visibility:visible}
+.mask{position:fixed;inset:0;background:rgba(10,25,45,.5);display:none;align-items:center;justify-content:center;z-index:200}
+.mask.show{display:flex}
+.modal{width:520px;max-width:92vw;background:#fff;border-radius:14px;padding:26px 28px;animation:pop .26s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal h3{font-size:18px;color:#16273b;margin-bottom:12px}
+.modal p{font-size:13px;color:#5a6d82;line-height:1.9}
+.modal .close{float:right;border:0;background:transparent;font-size:20px;color:#9aabbd;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:rgba(15,39,67,.92);color:#fff;font-size:13px;padding:11px 20px;border-radius:8px;opacity:0;transition:all .3s;pointer-events:none;z-index:210}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1000px){
+ .nav-menu{display:none}.hero{height:auto;padding:40px 0 46px}.hero-in{grid-template-columns:1fr;height:auto;gap:24px}.hero h1{font-size:32px}.hero-art{height:260px}
+ .scene-grid,.role-grid,.tier-grid,.bound{grid-template-columns:1fr}.cap{grid-template-columns:1fr}.cap-side{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid #e8eff9}.cap-tab{white-space:nowrap;margin:0}
+ .cap-list{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.lib-grid{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><i></i><span>食材验收与仓储系统</span></div>
+    <nav class="nav-menu">
+      <div class="nav-item">产品能力<i class="fa fa-angle-down"></i>
+        <div class="drop"><a href="#cap" onclick="pickCap(0)">验收快检</a><a href="#cap" onclick="pickCap(1)">库存管理</a><a href="#cap" onclick="pickCap(2)">环境追溯</a></div>
+      </div>
+      <div class="nav-item">解决方案<i class="fa fa-angle-down"></i>
+        <div class="drop"><a href="#scenes">学校侧：底数核查与证照换证</a><a href="#scenes">监管侧：辖区看数与督办</a></div>
+      </div>
+      <a class="nav-item" href="#flow">实施交付</a>
+      <a class="nav-item" href="#scenes">应用场景</a>
+      <a class="nav-item" href="#tiers">关于</a>
+    </nav>
+    <button class="btn btn-main" onclick="scrollToId('flow')">进入系统</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-in">
+    <div>
+      <span class="hero-tag"><i class="fa fa-shield-alt"></i> 校园食品安全 · 食材中段</span>
+      <h1>收得对、存得住、出得清、追得到</h1>
+      <p>逐批验收要测温查章，不合格拒收并回写考评；快检超标自动锁定同批次；过期批次出不了库；每一批都挂着验收、快检、入库、领用与班级，扫码就能追。</p>
+      <div class="hero-btns">
+        <button class="btn btn-main" onclick="scrollToId('flow')">看流程演示</button>
+        <button class="btn btn-ghost" onclick="scrollToId('cap')">了解能力</button>
+      </div>
+      <div class="hero-kpis"><div class="hero-kpi"><b data-v="6" data-u="类">0类</b><span>业务模块</span></div><div class="hero-kpi"><b data-v="15" data-u="天">0天</b><span>临期提前预警</span></div><div class="hero-kpi"><b data-v="100" data-u="%">0%</b><span>批次可追溯</span></div></div>
+    </div>
+    <div class="hero-art"><svg viewBox='0 0 520 380' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g1' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67c6e3'/><stop offset='1' stop-color='#1b5fbe'/></linearGradient></defs><rect x='40' y='46' width='440' height='288' rx='18' fill='rgba(255,255,255,.95)'/><rect x='40' y='46' width='440' height='46' rx='18' fill='rgba(27,95,190,.08)'/><circle cx='66' cy='69' r='5' fill='#f56c6c'/><circle cx='84' cy='69' r='5' fill='#e6a23c'/><circle cx='102' cy='69' r='5' fill='#67c23a'/><rect x='64' y='118' width='150' height='90' rx='10' fill='url(#g1)' opacity='.9'/><text x='82' y='146' font-size='12' fill='#fff'>到货验收</text><text x='82' y='172' font-size='20' fill='#fff' font-weight='700'>14</text><text x='82' y='192' font-size='11' fill='rgba(255,255,255,.85)'>拒收 2</text><rect x='228' y='118' width='228' height='42' rx='8' fill='#f7fbff'/><text x='242' y='144' font-size='12' fill='#1b5fbe'>冷链测温 4.2℃ · 合格</text><rect x='228' y='168' width='228' height='42' rx='8' fill='#fffaf0'/><text x='242' y='194' font-size='12' fill='#c07a00'>快检超标 1 批 · 已锁定</text><g><rect x='64' y='224' width='120' height='82' rx='10' fill='#f7fbff'/><text x='78' y='248' font-size='11' fill='#7d8fa3'>在库批次</text><text x='78' y='272' font-size='18' fill='#1b5fbe' font-weight='700'>16</text><text x='78' y='292' font-size='11' fill='#2f9e44'>临期 1</text><rect x='196' y='224' width='120' height='82' rx='10' fill='#f7fbff'/><text x='210' y='248' font-size='11' fill='#7d8fa3'>出入库</text><text x='210' y='272' font-size='18' fill='#1b5fbe' font-weight='700'>30</text><text x='210' y='292' font-size='11' fill='#7d8fa3'>按批次</text><rect x='328' y='224' width='128' height='82' rx='10' fill='#eefaf0'/><text x='342' y='248' font-size='11' fill='#2f9e44'>溯源链路</text><text x='342' y='272' font-size='18' fill='#2f9e44' font-weight='700'>92%</text><text x='342' y='292' font-size='11' fill='#7d8fa3'>完整率</text></g></svg></div>
+  </div>
+</section>
+
+<section class="sec" id="scenes">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">应用场景</span><h2>四个高频场景，天天在用</h2><p>从到货到溯源，一条链把中段管住</p></div>
+    <div class="scene-grid reveal"><div class="scene" onclick="openScene(0)"><div class="scene-no">01</div><div><h3>到货验收</h3><p>扫码调单、逐项核对、冷链测温、拍照签名。</p></div></div><div class="scene" onclick="openScene(1)"><div class="scene-no">02</div><div><h3>快检与公示</h3><p>取样检测，超标下架封存复检，结果当天汇总。</p></div></div><div class="scene" onclick="openScene(2)"><div class="scene-no">03</div><div><h3>盘点与效期</h3><p>实盘录入、差异原因、负责人确认后调整。</p></div></div><div class="scene" onclick="openScene(3)"><div class="scene-no">04</div><div><h3>扫码溯源</h3><p>按批次看品类、产地、供应商与检疫检验。</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="cap">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">核心能力</span><h2>三组能力，覆盖档案、供餐关系与资质责任</h2><p>同一套主数据，学校维护一次，监管与公示同步取用</p></div>
+    <div class="cap reveal">
+      <div class="cap-side"><div class="cap-tab" onclick="pickCap(0)">入口管控层</div><div class="cap-tab" onclick="pickCap(1)">库存管理层</div><div class="cap-tab" onclick="pickCap(2)">环境与追溯层</div></div>
+      <div class="cap-body" id="capBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="role">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">按角色看</span><h2>三类角色，各看各的、各办各的</h2><p>数据范围按角色与单位收敛，页面入口按职责精简</p></div>
+    <div class="pill-tabs reveal" id="roleTabs"><div class="pill" onclick="pickRole(0)">验收员</div><div class="pill" onclick="pickRole(1)">库管员</div><div class="pill" onclick="pickRole(2)">家长</div></div>
+    <div class="role-grid reveal" id="roleGrid"></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">流程演示</span><h2>两个高频场景，看清端到端怎么跑</h2><p>演示数据为模拟值，仅用于说明流程与判定</p></div>
+    <div class="pill-tabs" id="flowTabs"><div class="pill" onclick="switchFlow(0)">到货验收</div><div class="pill" onclick="switchFlow(1)">快检与溯源</div></div>
+    <div class="flow reveal">
+      <div class="steps" id="steps"></div>
+      <div>
+        <div class="demo-head"><b id="demoTitle"></b><button class="icon-btn" id="playBtn" onclick="togglePlay()"><i class="fa fa-pause"></i></button></div>
+        <div class="demo-stat" id="demoStat"></div>
+        <table class="mini-table"><thead id="demoHead"></thead><tbody id="demoBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tiers">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">产品构成</span><h2>三层一体，业务能力落在本套件</h2><p>AI 中台提供底座，DSH 工作台负责交付，本套件承载校园食安底数管理</p></div>
+    <div class="tier-grid reveal"><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-brain"></i></div><h3>AI 中台</h3><p>统一检测项目与溯源字段口径，沉淀验收知识。</p><div class="more">本套件用中台做验收要点提示与拒收说明草稿，判定仍以设备与标准方法为准。</div></div><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-cogs"></i></div><h3>DSH 工作台</h3><p>需求、设计、生成、发布一条链。</p><div class="more">7 个模型、14 个默认页面、3 个重点页面与 7 个数据服务都由 DSH 工作台产出。</div></div><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-boxes"></i></div><h3>食材验收与仓储系统</h3><p>验收、快检、库存、环境与溯源一站管清。</p><div class="more">交付内容：7 个业务模型、14 个默认页面、3 个重点页面（总览、我的验收、食材溯源公示）与 7 个数据服务。</div></div></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="libs">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">业务用户能力</span><h2>业务人员也能把本岗位工作自动化</h2><p>在授权范围内，用五个库组合出属于自己的工作方式</p></div>
+    <div class="lib-grid reveal"><div class="lib" onclick="toast('把验收要点与快检处置沉淀成问答')"><i class="fa fa-book"></i><h4>知识库</h4><p>验收要点与快检知识</p></div><div class="lib" onclick="toast('复用「到货验收登记」「批次溯源查询」技能')"><i class="fa fa-bolt"></i><h4>SKILL 技能库</h4><p>复用验收登记与溯源查询</p></div><div class="lib" onclick="toast('一键生成拒收说明与整改通知草稿')"><i class="fa fa-comment-dots"></i><h4>提示词模板库</h4><p>生成拒收与整改说明</p></div><div class="lib" onclick="toast('连接快检设备、智能收货秤与温湿度传感器')"><i class="fa fa-plug"></i><h4>MCP 工具库</h4><p>连接快检设备与电子秤</p></div><div class="lib" onclick="toast('把「每日验收—快检—入库」编成流程按节点提醒')"><i class="fa fa-project-diagram"></i><h4>SOP 工作流程库</h4><p>每日验收编成流程</p></div></div>
+    <div class="notice-bar reveal">业务人员在授权范围内使用知识库、SKILL 技能库、提示词模板库、MCP 工具库与 SOP 工作流程库；知识与技能的发布、MCP 工具接入、SOP 上线由平台侧治理，不能绕过权限。</div>
+  </div>
+</section>
+
+<section class="sec" id="bound">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">边界与限制</span><h2>能力说清楚，边界也说明白</h2><p>只写已经做到的能力，不夸大</p></div>
+    <div class="bound reveal"><div><h4>AI 中台边界</h4><p>快检判定以设备与标准方法为准，模型不做判定。</p></div><div><h4>DSH 工作台边界</h4><p>负责交付与运行，不替代验收判断与监管执法。</p></div><div><h4>本套件边界</h4><p>不含采购下单与结算；溯源跨套件自动串联为后续增强；公示不展示单价与联系人。</p></div></div>
+    <div class="notice-bar reveal">实施须知：套件不打包角色与权限数据；智能收货秤与快检设备协议待定；二维码生成方式待确认。</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">食材验收与仓储系统</div>
+        <div class="foot-desc">到货验收、食品安全快检、出入库领用、盘点效期、库房环境与批次溯源。</div>
+      </div>
+      <div><h4>产品能力</h4><a href="#cap" onclick="pickCap(0)">验收快检</a><a href="#cap" onclick="pickCap(1)">库存管理</a><a href="#cap" onclick="pickCap(2)">环境追溯</a></div>
+      <div><h4>实施交付</h4>
+        <a href="#flow">流程演示</a><a href="#cap">核心能力</a><a href="#bound">边界说明</a><a href="#libs">业务用户能力</a>
+      </div>
+      <div><h4>联系我们</h4><a href="#tiers">产品构成</a><a href="#scenes">应用场景</a><a href="javascript:void(0)">获取方案</a><a href="javascript:void(0)">预约演示</a></div>
+    </div>
+    <div class="copy"><span>© 2026 食材验收与仓储系统 · 产品介绍页面</span><span>本页面不包含真实业务数据 · 备案号占位</span></div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-angle-up"></i></button>
+<div class="mask" id="mask" onclick="closeModal(event)"><div class="modal" id="modal"><button class="close" onclick="closeModal()">×</button><h3 id="mTitle"></h3><p id="mBody"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var CAP = [{"name": "入口管控层", "menu": "验收快检", "desc": "到货验收与快检是中段第一道闸门。", "items": ["逐项核对与冷链测温", "智能收货秤与电子签名", "不合格拒收与考评回写", "快检登记、超标处置与复检"]}, {"name": "库存管理层", "menu": "库存管理", "desc": "批次进、按需出、账实对得上。", "items": ["按批次入库与货位管理", "按食谱与班组领用", "调拨退库报损与差异核查", "盘点确认与效期锁定"]}, {"name": "环境与追溯层", "menu": "环境追溯", "desc": "存得合规、追得到底。", "items": ["三防设施台账与检查", "温湿度与存放条件", "批次链路串联到班级", "正查倒查与扫码公示"]}];
+var ROLES = [{"name": "验收员", "desc": "每天守着到货这一关。", "items": ["逐批验收与拍照", "冷链测温与查章", "拒收登记"]}, {"name": "库管员", "desc": "库存与库房的直接责任人。", "items": ["出入库与领用", "盘点与差异处理", "库房环境检查"]}, {"name": "家长", "desc": "扫码看食材来源。", "items": ["查批次品类与产地", "看检疫检验信息", "识别链路缺失"]}];
+var FLOWS = [{"name": "到货验收", "short": "验收", "bars": [1, 2, 1, 1], "steps": [{"t": "扫码调单", "d": "按订单调出待验收清单"}, {"t": "逐项核对", "d": "核对数量、效期与感官"}, {"t": "测温查章", "d": "冷链测温、肉类查检疫章"}, {"t": "签名入库", "d": "拍照签名，合格入库或拒收"}], "stats": [{"v": "14", "k": "今日验收"}, {"v": "2", "k": "拒收"}, {"v": "4.2", "k": "冷链温度"}], "cols": ["验收单", "品名", "温度", "结论"], "tagClass": "warn", "rows": [["TEST-YS-0001", "大米", "—", "合格入库"], ["TEST-YS-0002", "猪肉", "4.2", "合格入库"], ["TEST-YS-0003", "青菜", "8.1", "拒收退货"], ["TEST-YS-0004", "鸡蛋", "6.5", "合格入库"]]}, {"name": "快检与溯源", "short": "快检溯源", "bars": [2, 3, 2, 1], "steps": [{"t": "取样检测", "d": "按计划取样并登记结果"}, {"t": "判定处置", "d": "超标下架封存复检"}, {"t": "批次串链", "d": "关联验收、入库与领用"}, {"t": "扫码公示", "d": "对外展示品类与检验信息"}], "stats": [{"v": "18", "k": "快检批次"}, {"v": "3", "k": "超标"}, {"v": "92", "k": "链路完整率"}], "cols": ["样品", "项目", "结论", "链路"], "tagClass": "warn", "rows": [["青菜", "农药残留", "合格", "链路完整"], ["猪肉", "瘦肉精", "合格", "链路完整"], ["大米", "吊白块", "超标", "链路完整"], ["餐具", "洁净度", "合格", "链路缺失"]]}];
+var SCENES=[{"title": "到货验收", "desc": "扫码调单、逐项核对、冷链测温、拍照签名。", "role": "验收员", "result": "不合格即时拒收，结果回写供应商考评。"}, {"title": "快检与公示", "desc": "取样检测，超标下架封存复检，结果当天汇总。", "role": "快检员", "result": "同批次库存自动锁定，家长端可查。"}, {"title": "盘点与效期", "desc": "实盘录入、差异原因、负责人确认后调整。", "role": "库管员、食堂负责人", "result": "过期批次锁定，出库被拦。"}, {"title": "扫码溯源", "desc": "按批次看品类、产地、供应商与检疫检验。", "role": "家长、监管人员", "result": "链路缺失会标注，可正查倒查。"}];
+var capIndex = 0, roleIndex = 0, flowIndex = 0, stepIndex = 0, playing = true, timer = null;
+
+function scrollToId(id){var el=document.getElementById(id); if(el) window.scrollTo({top:el.offsetTop-80,behavior:'smooth'});}
+function renderCap(){
+  var d=CAP[capIndex];
+  document.getElementById('capBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="cap-list">'+
+    d.items.map(function(x){return '<div class="cap-item"><i class="fa fa-check-circle"></i>'+x+'</div>'}).join('')+'</div>';
+  document.querySelectorAll('#capSide .cap-tab').forEach(function(t,i){t.className='cap-tab'+(i===capIndex?' on':'')});
+}
+function pickCap(i){capIndex=i;renderCap();}
+function renderRole(){
+  var d=ROLES[roleIndex];
+  document.getElementById('roleGrid').innerHTML=ROLES.map(function(r,i){
+    return '<div class="role-card" style="'+(i!==roleIndex?'opacity:.55':'')+'"><h3>'+r.name+'</h3><ul>'+r.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+  }).join('');
+  document.querySelectorAll('#roleTabs .pill').forEach(function(t,i){t.className='pill'+(i===roleIndex?' on':'')});
+}
+function pickRole(i){roleIndex=i;renderRole();}
+function renderFlow(){
+  var f=FLOWS[flowIndex];
+  document.getElementById('steps').innerHTML=f.steps.map(function(s,i){
+    return '<div class="step'+(i===stepIndex?' on':'')+'" onclick="jumpStep('+i+')"><b>'+s.t+'</b><span>'+s.d+'</span></div>';}).join('');
+  document.getElementById('demoTitle').textContent=f.name;
+  document.getElementById('demoStat').innerHTML=f.stats.map(function(s){return '<div><b>'+s.v+'</b>'+s.k+'</div>'}).join('');
+  document.getElementById('demoHead').innerHTML='<tr>'+f.cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
+  document.getElementById('demoBody').innerHTML=f.rows.map(function(r,ri){
+    var hot=(ri<=stepIndex)?' class="hot"':'';
+    return '<tr'+hot+'>'+r.map(function(c,ci){return '<td>'+(ci===r.length-1?'<span class="tagx '+r.tagClass+'">'+c+'</span>':c)+'</td>'}).join('')+'</tr>';
+  }).join('');
+  document.querySelectorAll('#steps .step').forEach(function(el,i){el.className='step'+(i===stepIndex?' on':'')});
+}
+function jumpStep(i){stepIndex=i;renderFlow();}
+function tick(){ if(!playing) return; stepIndex=(stepIndex+1)%(FLOWS[flowIndex].steps.length); renderFlow(); }
+function togglePlay(){playing=!playing;document.getElementById('playBtn').innerHTML='<i class="fa fa-'+(playing?'pause':'play')+'"></i>';}
+function switchFlow(i){flowIndex=i;stepIndex=0;renderFlow();document.querySelectorAll('#flowTabs .pill').forEach(function(t,k){t.className='pill'+(k===i?' on':'')});}
+function showModal(t,b){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=b;document.getElementById('mask').className='mask show';}
+function closeModal(e){ if(e&&e.target&&e.target.id!=='mask') return; document.getElementById('mask').className='mask';}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(function(){t.className='toast'},2000);}
+function openScene(i){var s=SCENES[i];showModal(s.title,'<b>角色：</b>'+s.role+'<br><br>'+s.desc+'<br><br><b>预期结果：</b>'+s.result);}
+function toggleTier(el){var open=el.classList.contains('open');document.querySelectorAll('.tier').forEach(function(t){t.classList.remove('open')});if(!open)el.classList.add('open');}
+function countUp(){
+  document.querySelectorAll('.hero-kpi b').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-v')), cur=0, step=target/40;
+    var t=setInterval(function(){cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=(target%1?cur.toFixed(1):Math.round(cur))+el.getAttribute('data-u')},30);
+  });
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('totop').className='totop'+(window.scrollY>400?' show':'');
+  document.querySelectorAll('.reveal').forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('in'); });
+});
+document.addEventListener('DOMContentLoaded',function(){
+  renderCap();renderRole();renderFlow();countUp();
+  timer=setInterval(tick,1800);
+  document.querySelectorAll('.reveal').forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('in'); });
+});
+</script>
+
+</body>
+</html>

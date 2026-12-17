@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食材采购与供应商管理 · 校园采购入口把关</title>
+<meta name="keywords" content="食材采购,供应商准入,索证索票,集中采购,询价比价,采购订单,校园食安">
+<meta name="description" content="供应商准入与考评、采购计划询价比价、订单合同、大宗集采与索证索票一条链：证照过期暂停下单、三家比价才能报批、票证缺项不得归档。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/theme-chalk/index.css">
+<script src="https://www.huidiandian.com/statics/main/plugins/vue/2.6.10/vue.min.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/index.js"></script>
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1f2d3d;background:#f7fafe;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:100;height:72px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e8eff9}
+.nav-in{max-width:1200px;margin:0 auto;height:72px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#1b5fbe}
+.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border:2px solid #fff;border-radius:3px}
+.nav-menu{display:flex;align-items:center;gap:6px}
+.nav-item{position:relative;padding:0 14px;height:72px;display:flex;align-items:center;font-size:14px;color:#3d4f63;cursor:pointer;transition:color .2s}
+.nav-item:hover{color:#1b5fbe}
+.nav-item .fa{margin-left:6px;font-size:11px;transition:transform .18s}
+.nav-item:hover .fa{transform:rotate(180deg)}
+.drop{position:absolute;top:72px;left:0;min-width:190px;background:#fff;border:1px solid #e8eff9;border-radius:10px;box-shadow:0 12px 30px rgba(27,95,190,.12);padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .2s}
+.nav-item:hover .drop{opacity:1;visibility:visible;transform:translateY(0)}
+.drop a{display:block;padding:9px 12px;border-radius:7px;font-size:13px;color:#3d4f63}
+.drop a:hover{background:#eef5ff;color:#1b5fbe}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:22px;font-size:14px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.btn-main{background:linear-gradient(135deg,#1b5fbe,#3d8fe0);color:#fff;box-shadow:0 8px 20px rgba(27,95,190,.24)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(27,95,190,.3)}
+.btn-ghost{background:#fff;border-color:#cfe0f5;color:#1b5fbe}
+.btn-ghost:hover{border-color:#1b5fbe;transform:translateY(-2px)}
+.hero{height:550px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0f3f8a 0%,#1b5fbe 42%,#3d8fe0 72%,#67c6e3 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.22),transparent 42%),radial-gradient(circle at 82% 78%,rgba(255,255,255,.16),transparent 46%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 88%)}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;height:100%;padding:0 24px;display:grid;grid-template-columns:54% 46%;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.16);color:#eaf4ff;font-size:12px;letter-spacing:.5px}
+.hero h1{color:#fff;font-size:44px;line-height:1.22;margin:18px 0 14px;letter-spacing:1px}
+.hero p{color:rgba(255,255,255,.9);font-size:15px;line-height:1.9;max-width:520px}
+.hero-btns{display:flex;gap:12px;margin-top:26px}
+.hero-btns .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+.hero-kpis{display:flex;gap:30px;margin-top:34px}
+.hero-kpi b{display:block;color:#fff;font-size:28px;font-weight:700;letter-spacing:.5px}
+.hero-kpi span{color:rgba(255,255,255,.78);font-size:12px}
+.hero-art{position:relative;height:380px}
+.hero-art svg{width:100%;height:100%}
+.sec{padding:78px 0}
+.sec-alt{background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-tag{display:inline-block;padding:5px 14px;border-radius:14px;background:#e8f2ff;color:#1b5fbe;font-size:12px;letter-spacing:1px}
+.sec-head h2{font-size:30px;margin:14px 0 10px;color:#16273b}
+.sec-head p{color:#6b7d92;font-size:14px}
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scene{display:flex;gap:16px;background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:22px;cursor:pointer;transition:all .22s;border-left:3px solid #e8eff9}
+.scene:hover{border-left-color:#1b5fbe;transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,95,190,.1)}
+.scene-no{font-size:26px;font-weight:800;color:#dbe8f9;line-height:1}
+.scene h3{font-size:16px;margin-bottom:8px;color:#16273b}
+.scene p{font-size:13px;color:#6b7d92;line-height:1.8}
+.cap{display:grid;grid-template-columns:22% 78%;gap:0;background:#fff;border:1px solid #e8eff9;border-radius:16px;overflow:hidden}
+.cap-side{background:#f7fbff;border-right:1px solid #e8eff9;padding:14px}
+.cap-tab{padding:14px 16px;border-radius:9px;font-size:14px;color:#4a5c70;cursor:pointer;margin-bottom:6px;transition:all .2s;border-left:3px solid transparent}
+.cap-tab.on{background:#eaf3ff;color:#1b5fbe;font-weight:600;border-left-color:#1b5fbe}
+.cap-body{padding:26px 30px;min-height:260px}
+.cap-body h3{font-size:20px;color:#16273b;margin-bottom:10px}
+.cap-body>p{color:#6b7d92;font-size:13px;line-height:1.9;margin-bottom:16px}
+.cap-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cap-item{background:#f7fbff;border:1px solid #eaf1fb;border-radius:9px;padding:12px 14px;font-size:13px;color:#3d4f63;line-height:1.7}
+.cap-item i{color:#1b5fbe;margin-right:6px}
+.pill-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:26px}
+.pill{padding:10px 22px;border-radius:22px;background:#fff;border:1px solid #dbe8f9;color:#4a5c70;font-size:14px;cursor:pointer;transition:all .2s}
+.pill.on{background:#1b5fbe;color:#fff;border-color:#1b5fbe;box-shadow:0 8px 18px rgba(27,95,190,.22)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role-card{background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:22px;transition:all .2s}
+.role-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(27,95,190,.1)}
+.role-card h3{font-size:16px;margin-bottom:12px;color:#16273b}
+.role-card li{list-style:none;font-size:13px;color:#6b7d92;line-height:2}
+.role-card li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3d8fe0;margin-right:9px;vertical-align:middle}
+.flow{display:grid;grid-template-columns:300px 1fr;gap:22px;background:#fff;border:1px solid #e8eff9;border-radius:16px;padding:24px}
+.steps{position:relative;padding-left:26px}
+.steps::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#e3edfa}
+.step{position:relative;padding:10px 0 18px;cursor:pointer}
+.step::before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;background:#dfeafa;border:2px solid #fff;box-shadow:0 0 0 2px #e3edfa;transition:all .25s}
+.step.on::before{background:#1b5fbe;box-shadow:0 0 0 2px #bcd8f8}
+.step b{font-size:14px;color:#16273b}
+.step span{display:block;font-size:12px;color:#7d8fa3;margin-top:4px}
+.demo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.demo-head b{font-size:15px;color:#16273b}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid #dbe8f9;background:#fff;color:#1b5fbe;cursor:pointer}
+.mini-table{width:100%;border-collapse:collapse;font-size:12px}
+.mini-table th{background:#f2f8ff;color:#4a5c70;font-weight:600;padding:10px;text-align:left;border-bottom:1px solid #e8eff9}
+.mini-table td{padding:10px;border-bottom:1px solid #f2f6fc;color:#4a5c70}
+.mini-table tr.hot td{background:#fff8f2}
+.tagx{display:inline-block;padding:2px 8px;border-radius:9px;font-size:11px;background:#eef5ff;color:#1b5fbe}
+.tagx.warn{background:#fff4e2;color:#c07a00}
+.tagx.bad{background:#ffecec;color:#d64545}
+.demo-stat{display:flex;gap:26px;margin-bottom:14px}
+.demo-stat div{font-size:12px;color:#7d8fa3}
+.demo-stat b{display:block;font-size:20px;color:#1b5fbe}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end}
+.tier{background:#fff;border:1px solid #e8eff9;border-radius:14px;padding:24px;cursor:pointer;transition:all .24s}
+.tier:nth-child(1){min-height:230px}.tier:nth-child(2){min-height:270px}.tier:nth-child(3){min-height:310px;border-color:#bcd8f8;box-shadow:0 12px 30px rgba(27,95,190,.1)}
+.tier:hover{transform:translateY(-4px)}
+.tier .ic{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tier h3{font-size:17px;color:#16273b;margin-bottom:10px}
+.tier p{font-size:13px;color:#6b7d92;line-height:1.8}
+.tier .more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #e3edfa;font-size:12px;color:#1b5fbe;line-height:1.8}
+.tier.open .more{display:block}
+.lib-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lib{background:#fff;border:1px solid #e8eff9;border-radius:12px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s}
+.lib:hover{transform:translateY(-3px);border-color:#bcd8f8;box-shadow:0 12px 24px rgba(27,95,190,.1)}
+.lib i{font-size:20px;color:#1b5fbe}
+.lib h4{font-size:13px;margin:10px 0 6px;color:#16273b}
+.lib p{font-size:11px;color:#7d8fa3;line-height:1.7}
+.bound{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bound div{background:#fff;border:1px solid #e8eff9;border-radius:12px;padding:20px}
+.bound h4{font-size:14px;color:#16273b;margin-bottom:8px}
+.bound p{font-size:12px;color:#6b7d92;line-height:1.9}
+.notice-bar{margin-top:18px;background:#eef5ff;border:1px solid #d6e6fb;border-radius:12px;padding:16px 20px;font-size:12px;color:#3d5f8a;line-height:1.9}
+.footer{background:#0f2743;color:#a8bdd6;padding:52px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.foot-grid h4{color:#fff;font-size:14px;margin-bottom:14px}
+.foot-grid a{display:block;font-size:12px;line-height:2.2;color:#a8bdd6}
+.foot-grid a:hover{color:#fff}
+.foot-brand{font-size:16px;color:#fff;font-weight:600;margin-bottom:10px}
+.foot-desc{font-size:12px;line-height:1.9;color:#8fa8c4;max-width:300px}
+.copy{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#7d97b6;display:flex;justify-content:space-between}
+.totop{position:fixed;right:26px;bottom:30px;width:44px;height:44px;border-radius:50%;background:#1b5fbe;color:#fff;border:0;cursor:pointer;opacity:0;visibility:hidden;transition:all .25s;box-shadow:0 10px 24px rgba(27,95,190,.3)}
+.totop.show{opacity:1;visibility:visible}
+.mask{position:fixed;inset:0;background:rgba(10,25,45,.5);display:none;align-items:center;justify-content:center;z-index:200}
+.mask.show{display:flex}
+.modal{width:520px;max-width:92vw;background:#fff;border-radius:14px;padding:26px 28px;animation:pop .26s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal h3{font-size:18px;color:#16273b;margin-bottom:12px}
+.modal p{font-size:13px;color:#5a6d82;line-height:1.9}
+.modal .close{float:right;border:0;background:transparent;font-size:20px;color:#9aabbd;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:rgba(15,39,67,.92);color:#fff;font-size:13px;padding:11px 20px;border-radius:8px;opacity:0;transition:all .3s;pointer-events:none;z-index:210}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1000px){
+ .nav-menu{display:none}.hero{height:auto;padding:40px 0 46px}.hero-in{grid-template-columns:1fr;height:auto;gap:24px}.hero h1{font-size:32px}.hero-art{height:260px}
+ .scene-grid,.role-grid,.tier-grid,.bound{grid-template-columns:1fr}.cap{grid-template-columns:1fr}.cap-side{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid #e8eff9}.cap-tab{white-space:nowrap;margin:0}
+ .cap-list{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.lib-grid{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><i></i><span>食材采购与供应商管理</span></div>
+    <nav class="nav-menu">
+      <div class="nav-item">产品能力<i class="fa fa-angle-down"></i>
+        <div class="drop"><a href="#cap" onclick="pickCap(0)">准入考评</a><a href="#cap" onclick="pickCap(1)">计划执行</a><a href="#cap" onclick="pickCap(2)">集采票证</a></div>
+      </div>
+      <div class="nav-item">解决方案<i class="fa fa-angle-down"></i>
+        <div class="drop"><a href="#scenes">学校侧：底数核查与证照换证</a><a href="#scenes">监管侧：辖区看数与督办</a></div>
+      </div>
+      <a class="nav-item" href="#flow">实施交付</a>
+      <a class="nav-item" href="#scenes">应用场景</a>
+      <a class="nav-item" href="#tiers">关于</a>
+    </nav>
+    <button class="btn btn-main" onclick="scrollToId('flow')">进入系统</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-in">
+    <div>
+      <span class="hero-tag"><i class="fa fa-shield-alt"></i> 校园食品安全 · 采购入口</span>
+      <h1>供应商过得了资质这一关，食材才进得了校门</h1>
+      <p>准入三级审核、证照过期自动暂停下单；周计划按食谱推算需求，三家比价才能报批；集采协议价自动套用；按批次的索证索票缺一项都归不了档。</p>
+      <div class="hero-btns">
+        <button class="btn btn-main" onclick="scrollToId('flow')">看流程演示</button>
+        <button class="btn btn-ghost" onclick="scrollToId('cap')">了解能力</button>
+      </div>
+      <div class="hero-kpis"><div class="hero-kpi"><b data-v="6" data-u="类">0类</b><span>业务模块</span></div><div class="hero-kpi"><b data-v="3" data-u="家">0家</b><span>比价下限</span></div><div class="hero-kpi"><b data-v="100" data-u="%">0%</b><span>批次可倒查</span></div></div>
+    </div>
+    <div class="hero-art"><svg viewBox='0 0 520 380' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#45b6d9'/><stop offset='1' stop-color='#1b5fbe'/></linearGradient></defs><rect x='40' y='46' width='440' height='288' rx='18' fill='rgba(255,255,255,.95)'/><rect x='40' y='46' width='440' height='46' rx='18' fill='rgba(27,95,190,.08)'/><circle cx='66' cy='69' r='5' fill='#f56c6c'/><circle cx='84' cy='69' r='5' fill='#e6a23c'/><circle cx='102' cy='69' r='5' fill='#67c23a'/><path d='M96 130h120v40H96z' fill='url(#g1)' opacity='.85'/><path d='M120 120h72l12 10H108z' fill='#bcd8f8'/><text x='112' y='156' font-size='12' fill='#fff'>供应商</text><rect x='240' y='120' width='190' height='10' rx='5' fill='#eef3fa'/><rect x='240' y='120' width='150' height='10' rx='5' fill='#3d8fe0'/><text x='240' y='112' font-size='11' fill='#7d8fa3'>资质齐全度</text><rect x='240' y='150' width='190' height='10' rx='5' fill='#eef3fa'/><rect x='240' y='150' width='120' height='10' rx='5' fill='#45b6d9'/><text x='240' y='142' font-size='11' fill='#7d8fa3'>比价完成度</text><g><rect x='64' y='196' width='110' height='52' rx='8' fill='#f7fbff'/><text x='78' y='216' font-size='11' fill='#7d8fa3'>合格供应商</text><text x='78' y='236' font-size='16' fill='#1b5fbe' font-weight='700'>12</text><rect x='186' y='196' width='110' height='52' rx='8' fill='#fffaf0'/><text x='200' y='216' font-size='11' fill='#c07a00'>证照临期</text><text x='200' y='236' font-size='16' fill='#c07a00' font-weight='700'>2</text><rect x='308' y='196' width='122' height='52' rx='8' fill='#f7fbff'/><text x='322' y='216' font-size='11' fill='#7d8fa3'>在执行集采</text><text x='322' y='236' font-size='16' fill='#1b5fbe' font-weight='700'>2</text></g><rect x='64' y='268' width='366' height='8' rx='4' fill='#eef3fa'/><rect x='64' y='268' width='280' height='8' rx='4' fill='url(#g1)'><animate attributeName='width' values='60;330;60' dur='6s' repeatCount='indefinite'/></rect><text x='64' y='296' font-size='11' fill='#7d8fa3'>票证齐全率</text></svg></div>
+  </div>
+</section>
+
+<section class="sec" id="scenes">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">应用场景</span><h2>四个高频场景，开学前后都用得上</h2><p>从准入到票证，一条链把入口管住</p></div>
+    <div class="scene-grid reveal"><div class="scene" onclick="openScene(0)"><div class="scene-no">01</div><div><h3>证照到期处置</h3><p>九十、六十、三十天分级提醒，过期自动暂停下单并标红。</p></div></div><div class="scene" onclick="openScene(1)"><div class="scene-no">02</div><div><h3>周计划与询价</h3><p>按食谱与人数推算需求，三家报价自动比价出建议价。</p></div></div><div class="scene" onclick="openScene(2)"><div class="scene-no">03</div><div><h3>集采定点下单</h3><p>只在定点名录内下单，自动套用协议价并统计覆盖率。</p></div></div><div class="scene" onclick="openScene(3)"><div class="scene-no">04</div><div><h3>索证索票归档</h3><p>按批次登记票证，缺项拦截，一键归档与倒查。</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="cap">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">核心能力</span><h2>三组能力，覆盖档案、供餐关系与资质责任</h2><p>同一套主数据，学校维护一次，监管与公示同步取用</p></div>
+    <div class="cap reveal">
+      <div class="cap-side"><div class="cap-tab" onclick="pickCap(0)">供应商准入层</div><div class="cap-tab" onclick="pickCap(1)">计划与执行层</div><div class="cap-tab" onclick="pickCap(2)">集采与票证层</div></div>
+      <div class="cap-body" id="capBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="role">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">按角色看</span><h2>三类角色，各看各的、各办各的</h2><p>数据范围按角色与单位收敛，页面入口按职责精简</p></div>
+    <div class="pill-tabs reveal" id="roleTabs"><div class="pill" onclick="pickRole(0)">采购员</div><div class="pill" onclick="pickRole(1)">供应商</div><div class="pill" onclick="pickRole(2)">教育行政部门</div></div>
+    <div class="role-grid reveal" id="roleGrid"></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">流程演示</span><h2>两个高频场景，看清端到端怎么跑</h2><p>演示数据为模拟值，仅用于说明流程与判定</p></div>
+    <div class="pill-tabs" id="flowTabs"><div class="pill" onclick="switchFlow(0)">供应商准入</div><div class="pill" onclick="switchFlow(1)">计划到票证</div></div>
+    <div class="flow reveal">
+      <div class="steps" id="steps"></div>
+      <div>
+        <div class="demo-head"><b id="demoTitle"></b><button class="icon-btn" id="playBtn" onclick="togglePlay()"><i class="fa fa-pause"></i></button></div>
+        <div class="demo-stat" id="demoStat"></div>
+        <table class="mini-table"><thead id="demoHead"></thead><tbody id="demoBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tiers">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">产品构成</span><h2>三层一体，业务能力落在本套件</h2><p>AI 中台提供底座，DSH 工作台负责交付，本套件承载校园食安底数管理</p></div>
+    <div class="tier-grid reveal"><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-brain"></i></div><h3>AI 中台</h3><p>统一资质口径，沉淀采购制度与比价知识。</p><div class="more">本套件用中台做资质要点的提示与比价说明草稿，最终以官方证照与人工判断为准。</div></div><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-cogs"></i></div><h3>DSH 工作台</h3><p>需求、设计、生成、发布一条链。</p><div class="more">8 个模型、16 个默认页面、3 个重点页面与 8 个数据服务都由 DSH 工作台产出。</div></div><div class="tier" onclick="toggleTier(this)"><div class="ic"><i class="fa fa-truck-loading"></i></div><h3>食材采购与供应商管理</h3><p>准入、考评、计划、订单、集采与票证一站管清。</p><div class="more">交付内容：8 个业务模型、16 个默认页面、3 个重点页面（总览、我的供应、供应商公示）与 8 个数据服务。</div></div></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="libs">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">业务用户能力</span><h2>业务人员也能把本岗位工作自动化</h2><p>在授权范围内，用五个库组合出属于自己的工作方式</p></div>
+    <div class="lib-grid reveal"><div class="lib" onclick="toast('把资质审核要点与常见问题沉淀成问答')"><i class="fa fa-book"></i><h4>知识库</h4><p>资质审核要点与制度</p></div><div class="lib" onclick="toast('复用「供应商资质核查」「周计划生成」技能')"><i class="fa fa-bolt"></i><h4>SKILL 技能库</h4><p>复用资质核查与计划生成</p></div><div class="lib" onclick="toast('一键生成催票与未定点督办话术')"><i class="fa fa-comment-dots"></i><h4>提示词模板库</h4><p>生成催票与督办话术</p></div><div class="lib" onclick="toast('连接市场监管证照查询与上级监管平台')"><i class="fa fa-plug"></i><h4>MCP 工具库</h4><p>连接证照查询与监管平台</p></div><div class="lib" onclick="toast('把「开学前供应商复核」编成流程按节点提醒')"><i class="fa fa-project-diagram"></i><h4>SOP 工作流程库</h4><p>开学前复核编成流程</p></div></div>
+    <div class="notice-bar reveal">业务人员在授权范围内使用知识库、SKILL 技能库、提示词模板库、MCP 工具库与 SOP 工作流程库；知识与技能的发布、MCP 工具接入、SOP 上线由平台侧治理，不能绕过权限。</div>
+  </div>
+</section>
+
+<section class="sec" id="bound">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-tag">边界与限制</span><h2>能力说清楚，边界也说明白</h2><p>只写已经做到的能力，不夸大</p></div>
+    <div class="bound reveal"><div><h4>AI 中台边界</h4><p>资质以官方证照为准，模型结论只作提示。</p></div><div><h4>DSH 工作台边界</h4><p>负责交付与运行，不替代采购决策与监管执法。</p></div><div><h4>本套件边界</h4><p>不含到货验收与库存；不对接财务应付；公示不展示单笔采购价。</p></div></div>
+    <div class="notice-bar reveal">实施须知：套件不打包角色与权限数据；供应商账号开通方式待定；集采协议价是否分级待确认。</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">食材采购与供应商管理</div>
+        <div class="foot-desc">供应商准入与考评、采购计划询价、订单合同、大宗集采与索证索票。</div>
+      </div>
+      <div><h4>产品能力</h4><a href="#cap" onclick="pickCap(0)">准入考评</a><a href="#cap" onclick="pickCap(1)">计划执行</a><a href="#cap" onclick="pickCap(2)">集采票证</a></div>
+      <div><h4>实施交付</h4>
+        <a href="#flow">流程演示</a><a href="#cap">核心能力</a><a href="#bound">边界说明</a><a href="#libs">业务用户能力</a>
+      </div>
+      <div><h4>联系我们</h4><a href="#tiers">产品构成</a><a href="#scenes">应用场景</a><a href="javascript:void(0)">获取方案</a><a href="javascript:void(0)">预约演示</a></div>
+    </div>
+    <div class="copy"><span>© 2026 食材采购与供应商管理 · 产品介绍页面</span><span>本页面不包含真实业务数据 · 备案号占位</span></div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-angle-up"></i></button>
+<div class="mask" id="mask" onclick="closeModal(event)"><div class="modal" id="modal"><button class="close" onclick="closeModal()">×</button><h3 id="mTitle"></h3><p id="mBody"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var CAP = [{"name": "供应商准入层", "menu": "准入考评", "desc": "建档、三级审核、考评与退出。", "items": ["资质材料在线提交与三级审核", "证照到期分级预警与暂停下单", "五维评分、等级与黑名单", "合格名录按品类维护"]}, {"name": "计划与执行层", "menu": "计划执行", "desc": "从需求推算到订单与合同。", "items": ["食谱与人数推算周采购计划", "三家询价比价与定价建议", "订单生成、变更与到货跟踪", "合同条款比对与月度台账"]}, {"name": "集采与票证层", "menu": "集采票证", "desc": "集采协议价与按批次票证。", "items": ["招标批次与中标结果维护", "协议价下发与自动套用", "覆盖率与节约金额统计", "批次证票登记、归档与倒查"]}];
+var ROLES = [{"name": "采购员", "desc": "准入、计划、订单与票证的具体经办人。", "items": ["审核供应商资质", "编计划询价下单", "登记与归档票证"]}, {"name": "供应商", "desc": "只办本企业的事。", "items": ["提交与更新资质", "提交报价", "查看本企业订单与考评"]}, {"name": "教育行政部门", "desc": "集采政策的维护者与监督者。", "items": ["维护招标批次与中标结果", "查看覆盖率与执行价", "督办未定点采购"]}];
+var FLOWS = [{"name": "供应商准入", "short": "准入", "bars": [1, 2, 2, 1], "steps": [{"t": "在线申请", "d": "供应商提交资质材料"}, {"t": "采购初审", "d": "核对证照与经营范围"}, {"t": "复核审批", "d": "食堂负责人复核、领导审批"}, {"t": "进入名录", "d": "可下单，证照到期自动暂停"}], "stats": [{"v": "12", "k": "供应商"}, {"v": "9", "k": "合格"}, {"v": "2", "k": "证照临期"}], "cols": ["供应商", "品类", "有效期", "状态"], "tagClass": "warn", "rows": [["供应企业1", "米面油", "2027-03", "合格"], ["供应企业2", "肉蛋奶", "2026-12", "合格"], ["供应企业3", "蔬菜", "2026-11", "暂停"], ["供应企业4", "调味品", "2026-10", "待审核"]]}, {"name": "计划到票证", "short": "计划票证", "bars": [2, 3, 2, 1], "steps": [{"t": "需求推算", "d": "按食谱、人数与库存算量"}, {"t": "询价比价", "d": "三家报价自动比价"}, {"t": "审批下单", "d": "计划审批后转订单"}, {"t": "票证归档", "d": "批次票证齐全后归档"}], "stats": [{"v": "10", "k": "周计划"}, {"v": "14", "k": "订单"}, {"v": "5", "k": "票证缺项"}], "cols": ["订单", "品名", "金额", "状态"], "tagClass": "warn", "rows": [["TEST-CG-0001", "大米", "2360", "已到货"], ["TEST-CG-0002", "猪肉", "1125", "配送中"], ["TEST-CG-0003", "青菜", "312", "待发货"], ["TEST-CG-0004", "鸡蛋", "297", "已验收"]]}];
+var SCENES=[{"title": "证照到期处置", "desc": "九十、六十、三十天分级提醒，过期自动暂停下单并标红。", "role": "采购员", "result": "无证供应商进不了计划可选清单。"}, {"title": "周计划与询价", "desc": "按食谱与人数推算需求，三家报价自动比价出建议价。", "role": "采购员、食堂负责人", "result": "计划审批有依据，超预算升级。"}, {"title": "集采定点下单", "desc": "只在定点名录内下单，自动套用协议价并统计覆盖率。", "role": "教育行政部门、采购员", "result": "未定点订单被预警，节约金额可算。"}, {"title": "索证索票归档", "desc": "按批次登记票证，缺项拦截，一键归档与倒查。", "role": "采购员、库管员", "result": "来源可查、去向可追、责任可究。"}];
+var capIndex = 0, roleIndex = 0, flowIndex = 0, stepIndex = 0, playing = true, timer = null;
+
+function scrollToId(id){var el=document.getElementById(id); if(el) window.scrollTo({top:el.offsetTop-80,behavior:'smooth'});}
+function renderCap(){
+  var d=CAP[capIndex];
+  document.getElementById('capBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="cap-list">'+
+    d.items.map(function(x){return '<div class="cap-item"><i class="fa fa-check-circle"></i>'+x+'</div>'}).join('')+'</div>';
+  document.querySelectorAll('#capSide .cap-tab').forEach(function(t,i){t.className='cap-tab'+(i===capIndex?' on':'')});
+}
+function pickCap(i){capIndex=i;renderCap();}
+function renderRole(){
+  var d=ROLES[roleIndex];
+  document.getElementById('roleGrid').innerHTML=ROLES.map(function(r,i){
+    return '<div class="role-card" style="'+(i!==roleIndex?'opacity:.55':'')+'"><h3>'+r.name+'</h3><ul>'+r.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+  }).join('');
+  document.querySelectorAll('#roleTabs .pill').forEach(function(t,i){t.className='pill'+(i===roleIndex?' on':'')});
+}
+function pickRole(i){roleIndex=i;renderRole();}
+function renderFlow(){
+  var f=FLOWS[flowIndex];
+  document.getElementById('steps').innerHTML=f.steps.map(function(s,i){
+    return '<div class="step'+(i===stepIndex?' on':'')+'" onclick="jumpStep('+i+')"><b>'+s.t+'</b><span>'+s.d+'</span></div>';}).join('');
+  document.getElementById('demoTitle').textContent=f.name;
+  document.getElementById('demoStat').innerHTML=f.stats.map(function(s){return '<div><b>'+s.v+'</b>'+s.k+'</div>'}).join('');
+  document.getElementById('demoHead').innerHTML='<tr>'+f.cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
+  document.getElementById('demoBody').innerHTML=f.rows.map(function(r,ri){
+    var hot=(ri<=stepIndex)?' class="hot"':'';
+    return '<tr'+hot+'>'+r.map(function(c,ci){return '<td>'+(ci===r.length-1?'<span class="tagx '+r.tagClass+'">'+c+'</span>':c)+'</td>'}).join('')+'</tr>';
+  }).join('');
+  document.querySelectorAll('#steps .step').forEach(function(el,i){el.className='step'+(i===stepIndex?' on':'')});
+}
+function jumpStep(i){stepIndex=i;renderFlow();}
+function tick(){ if(!playing) return; stepIndex=(stepIndex+1)%(FLOWS[flowIndex].steps.length); renderFlow(); }
+function togglePlay(){playing=!playing;document.getElementById('playBtn').innerHTML='<i class="fa fa-'+(playing?'pause':'play')+'"></i>';}
+function switchFlow(i){flowIndex=i;stepIndex=0;renderFlow();document.querySelectorAll('#flowTabs .pill').forEach(function(t,k){t.className='pill'+(k===i?' on':'')});}
+function showModal(t,b){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=b;document.getElementById('mask').className='mask show';}
+function closeModal(e){ if(e&&e.target&&e.target.id!=='mask') return; document.getElementById('mask').className='mask';}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(function(){t.className='toast'},2000);}
+function openScene(i){var s=SCENES[i];showModal(s.title,'<b>角色：</b>'+s.role+'<br><br>'+s.desc+'<br><br><b>预期结果：</b>'+s.result);}
+function toggleTier(el){var open=el.classList.contains('open');document.querySelectorAll('.tier').forEach(function(t){t.classList.remove('open')});if(!open)el.classList.add('open');}
+function countUp(){
+  document.querySelectorAll('.hero-kpi b').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-v')), cur=0, step=target/40;
+    var t=setInterval(function(){cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=(target%1?cur.toFixed(1):Math.round(cur))+el.getAttribute('data-u')},30);
+  });
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('totop').className='totop'+(window.scrollY>400?' show':'');
+  document.querySelectorAll('.reveal').forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('in'); });
+});
+document.addEventListener('DOMContentLoaded',function(){
+  renderCap();renderRole();renderFlow();countUp();
+  timer=setInterval(tick,1800);
+  document.querySelectorAll('.reveal').forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight-60) el.classList.add('in'); });
+});
+</script>
+
+</body>
+</html>

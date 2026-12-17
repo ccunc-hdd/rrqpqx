@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>明厨亮灶与物联系统 · 校园后厨可视与物联</title>
+<meta name="keywords" content="明厨亮灶,AI告警,视频巡查,物联监测,温湿度告警,告警工单,校园食安">
+<meta name="description" content="视频与物联设备、实时巡查轮巡、AI 违规识别、物联超限告警与工单闭环：告警限时处置、超时升级、视频调阅留痕。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1f2d3d;background:#f7fafe;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img,svg{max-width:100%}
+.m-nav{position:sticky;top:0;z-index:100;height:56px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8eff9;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.m-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1b5fbe}
+.m-brand i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);display:inline-block}
+.m-menu-btn{width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.m-menu-btn span{width:20px;height:2px;background:#1b5fbe;border-radius:2px;transition:all .25s}
+.m-menu-btn.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.m-menu-btn.on span:nth-child(2){opacity:0}
+.m-menu-btn.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.m-drawer{position:fixed;top:56px;left:0;right:0;bottom:0;background:#fff;z-index:99;transform:translateX(100%);transition:transform .28s;padding:8px 0;overflow-y:auto}
+.m-drawer.on{transform:none}
+.m-drawer a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:15px;color:#3d4f63;border-bottom:1px solid #f2f6fc}
+.m-hero{background:linear-gradient(150deg,#0f3f8a,#1b5fbe 50%,#45b6d9);color:#fff;padding:26px 18px 30px;position:relative;overflow:hidden}
+.m-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.m-tag{display:inline-block;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.18);font-size:11px}
+.m-hero h1{font-size:24px;line-height:1.35;margin:12px 0 10px;letter-spacing:.5px}
+.m-hero p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.9)}
+.m-btns{display:flex;gap:10px;margin-top:18px}
+.m-btn{flex:1;height:46px;border:0;border-radius:23px;background:#fff;color:#1b5fbe;font-size:14px;font-weight:600}
+.m-btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.m-kpis{display:flex;gap:10px;margin-top:20px}
+.m-kpi{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 6px;text-align:center}
+.m-kpi b{display:block;font-size:18px}
+.m-kpi span{font-size:10px;opacity:.85}
+.m-sec{padding:30px 16px}
+.m-sec.alt{background:#f2f8ff}
+.m-head{text-align:center;margin-bottom:18px}
+.m-head .t{font-size:11px;color:#1b5fbe;background:#e8f2ff;display:inline-block;padding:3px 10px;border-radius:10px}
+.m-head h2{font-size:19px;margin:8px 0 6px;color:#16273b}
+.m-head p{font-size:12px;color:#7d8fa3;line-height:1.7}
+.m-scene{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:3px solid #1b5fbe;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-scene h3{font-size:14px;margin-bottom:6px;color:#16273b}
+.m-scene p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.m-tab{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:20px;background:#fff;border:1px solid #dbe8f9;font-size:13px;color:#4a5c70}
+.m-tab.on{background:#1b5fbe;color:#fff;border-color:#1b5fbe}
+.m-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-card h3{font-size:15px;margin-bottom:8px;color:#16273b}
+.m-card p{font-size:12px;color:#6b7d92;line-height:1.85}
+.m-list{margin-top:10px}
+.m-li{display:flex;gap:8px;font-size:12px;color:#4a5c70;line-height:1.9;padding:6px 0;border-bottom:1px dashed #f0f4f9}
+.m-li i{color:#1b5fbe;margin-top:3px;font-size:11px}
+.m-flow .m-step{display:flex;gap:10px;padding:10px 0}
+.m-dot{width:22px;height:22px;border-radius:50%;background:#e8f2ff;color:#1b5fbe;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:2px}
+.m-dot.on{background:#1b5fbe;color:#fff}
+.m-step b{font-size:13px;color:#16273b}
+.m-step span{display:block;font-size:11px;color:#7d8fa3;margin-top:3px;line-height:1.7}
+.m-bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:14px 0 4px}
+.m-bar{flex:1;background:linear-gradient(180deg,#3d8fe0,#bcd8f8);border-radius:5px 5px 0 0;height:0;transition:height .9s ease}
+.m-bar span{display:block;text-align:center;font-size:10px;color:#7d8fa3;margin-top:-16px}
+.m-tier{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #e8eff9}
+.m-tier.hi{border-color:#bcd8f8;box-shadow:0 8px 20px rgba(27,95,190,.08)}
+.m-tier h3{font-size:14px;color:#16273b;margin-bottom:6px}
+.m-tier p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-libs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-lib{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid #e8eff9}
+.m-lib i{color:#1b5fbe;font-size:16px}
+.m-lib h4{font-size:12px;margin:6px 0 4px}
+.m-lib p{font-size:10px;color:#7d8fa3;line-height:1.6}
+.m-note{background:#eef5ff;border:1px solid #d6e6fb;border-radius:10px;padding:12px 14px;font-size:11px;color:#3d5f8a;line-height:1.9;margin-top:12px}
+.m-footer{background:#0f2743;color:#a8bdd6;padding:24px 16px 20px;font-size:11px;line-height:2}
+.m-footer b{display:block;color:#fff;font-size:13px;margin-bottom:6px}
+.m-footer .row{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.m-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:10px;color:#7d97b6;font-size:10px}
+.m-cta{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:90}
+.m-cta button{width:100%;height:46px;border:0;border-radius:23px;background:linear-gradient(135deg,#1b5fbe,#3d8fe0);color:#fff;font-size:15px}
+.m-space{height:70px}
+</style>
+</head>
+<body>
+
+<div class="m-nav">
+  <div class="m-brand"><i></i><span>明厨亮灶与物联系统</span></div>
+  <button class="m-menu-btn" id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</div>
+<div class="m-drawer" id="drawer"><a href="#m-scenes">应用场景</a><a href="#m-cap">核心能力</a><a href="#m-role">按角色</a><a href="#m-flow">流程演示</a><a href="#m-tier">产品构成</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+
+<section class="m-hero">
+  <span class="m-tag">校园食品安全 · 可视与物联</span>
+  <h1>看得见，还要看得住、有人管</h1>
+  <p>九类违规场景自动识别并抓拍，按严重程度分级推送；冷库、留样柜、消毒柜超限分钟级告警；所有告警统一成工单，限时处置、复核销号、超时升级。</p>
+  <div class="m-btns"><button class="m-btn" onclick="scrollToId('m-flow')">看流程</button><button class="m-btn ghost" onclick="scrollToId('m-cap')">看能力</button></div>
+  <div class="m-kpis"><div class="m-kpi"><b>6类</b><span>业务模块</span></div><div class="m-kpi"><b>9类</b><span>违规场景</span></div><div class="m-kpi"><b>100%</b><span>调阅留痕</span></div></div>
+</section>
+
+<section class="m-sec" id="m-scenes">
+  <div class="m-head"><span class="t">应用场景</span><h2>四个高频场景，天天在看</h2><p>从识别到销号，告警一条不落</p></div>
+  <div class="m-scene"><h3>违规自动识别</h3><p>未戴工作帽、吸烟、无关人员进入等九类场景自动抓拍。</p></div><div class="m-scene"><h3>物联超限告警</h3><p>冷库、留样柜、消毒柜温湿度超限分钟级告警。</p></div><div class="m-scene"><h3>线上巡查轮巡</h3><p>多画面轮巡，重点时段加密，发现即截图。</p></div><div class="m-scene"><h3>事件调阅取证</h3><p>按时间与点位检索回放，导出加水印。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-cap">
+  <div class="m-head"><span class="t">核心能力</span><h2>三组能力，一套主数据</h2><p>学校维护一次，监管与公示同步取用</p></div>
+  <div class="m-tabs" id="mCapTabs"><div class="m-tab" onclick="pickCap(0)">设备巡查</div><div class="m-tab" onclick="pickCap(1)">告警监测</div><div class="m-tab" onclick="pickCap(2)">闭环存证</div></div>
+  <div class="m-card" id="mCapBody"></div>
+</section>
+
+<section class="m-sec" id="m-role">
+  <div class="m-head"><span class="t">按角色</span><h2>三类角色，各办各的</h2><p>数据范围按角色收敛</p></div>
+  <div class="m-tabs" id="mRoleTabs"><div class="m-tab" onclick="pickRole(0)">值守人员</div><div class="m-tab" onclick="pickRole(1)">监管巡查人员</div><div class="m-tab" onclick="pickRole(2)">家长</div></div>
+  <div class="m-card" id="mRoleBody"></div>
+</section>
+
+<section class="m-sec alt" id="m-flow">
+  <div class="m-head"><span class="t">流程演示</span><h2>两个高频场景</h2><p>模拟数据，仅说明流程与判定</p></div>
+  <div class="m-tabs" id="mFlowTabs"><div class="m-tab" onclick="pickFlow(0)">告警闭环</div><div class="m-tab" onclick="pickFlow(1)">物联存证</div></div>
+  <div class="m-card m-flow"><div id="mFlowBody"></div></div>
+  <div class="m-card" style="margin-top:10px"><div class="m-bars" id="mBars"></div><p style="font-size:11px;color:#7d8fa3">各环节平均处理时长（模拟值，单位：小时）</p></div>
+</section>
+
+<section class="m-sec" id="m-tier">
+  <div class="m-head"><span class="t">产品构成</span><h2>三层一体</h2><p>底座 + 工作台 + 本套件</p></div>
+  <div class="m-tier"><h3>AI 中台</h3><p>统一告警类型与处置口径，沉淀巡查知识。</p></div><div class="m-tier"><h3>DSH 工作台</h3><p>需求、设计、生成、发布一条链。</p></div><div class="m-tier hi"><h3>明厨亮灶与物联系统</h3><p>设备、巡查、告警、物联与存证一站管清。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-libs">
+  <div class="m-head"><span class="t">业务用户能力</span><h2>业务人员也能自动化</h2><p>授权范围内组合五个库</p></div>
+  <div class="m-libs"><div class="m-lib"><i class="fa fa-book"></i><h4>知识库</h4><p>告警处置口径与问答</p></div><div class="m-lib"><i class="fa fa-bolt"></i><h4>SKILL 技能库</h4><p>复用分级派单技能</p></div><div class="m-lib"><i class="fa fa-comment-dots"></i><h4>提示词模板库</h4><p>生成督办与整改话术</p></div><div class="m-lib"><i class="fa fa-plug"></i><h4>MCP 工具库</h4><p>连接视频平台与物联网关</p></div><div class="m-lib"><i class="fa fa-project-diagram"></i><h4>SOP 工作流程库</h4><p>发现到销号编成流程</p></div></div>
+  <div class="m-note">知识与技能的发布、MCP 工具接入、SOP 上线由平台侧治理，不能绕过权限。</div>
+</section>
+
+<section class="m-sec" id="m-bound">
+  <div class="m-head"><span class="t">边界</span><h2>能力与边界都说清楚</h2><p>只写做到的能力，边界一并说明</p></div>
+  <div class="m-card"><div class="m-li"><i class="fa fa-info-circle"></i><span><b>AI 中台边界</b>：违规判定以算法与人工复核为准。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>DSH 工作台边界</b>：负责交付与运行，不替代现场处置与执法。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>本套件边界</b>：不含加工操作记录；视频流与算法未接入；公示页不展示视频画面。</span></div></div>
+  <div class="m-note">实施须知：套件不打包角色与权限数据；视频存储归属待定；AI 分析盒与算法待定；物联数据保留期限待确认。</div>
+</section>
+
+<footer class="m-footer">
+  <b>明厨亮灶与物联系统</b>
+  <div>视频与物联设备、巡查轮巡、AI 告警、物联监测、告警闭环与视频存证。</div>
+  <div class="row"><a href="#m-cap">核心能力</a><a href="#m-flow">流程演示</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+  <div class="m-copy">© 2026 明厨亮灶与物联系统 · 本页面不包含真实业务数据</div>
+</footer>
+<div class="m-space"></div>
+<div class="m-cta"><button onclick="scrollToId('m-flow')">预约演示</button></div>
+
+<script>
+var MCAP=[{"name": "设备与巡查层", "menu": "设备巡查", "desc": "设备在线、巡查到位。", "items": ["摄像机与物联设备建档", "点位图与覆盖区域", "多画面巡查与轮巡计划", "重点时段加密与漏巡提示"]}, {"name": "告警与监测层", "menu": "告警监测", "desc": "看得到违规、盯得住超限。", "items": ["九类违规场景识别与抓拍", "按类型与严重程度分级", "物联分钟级采集与阈值", "重复问题自动升级"]}, {"name": "闭环与存证层", "menu": "闭环存证", "desc": "有人处置、有据可查。", "items": ["告警统一归集为工单", "限时处置与复核销号", "超时升级与统计排名", "视频检索、导出水印与日志"]}],MROLE=[{"name": "值守人员", "desc": "每天盯告警、处理工单的人。", "items": ["查看今日告警", "处置并回填", "按计划巡查"]}, {"name": "监管巡查人员", "desc": "按辖区看、督、查。", "items": ["按辖区查看视频", "发起巡查与督办", "调阅存证"]}, {"name": "家长", "desc": "看覆盖范围与处置情况。", "items": ["查看覆盖的后厨区域", "查看在线率与处置率", "不调阅视频"]}],MFLOW=[{"name": "告警闭环", "short": "告警闭环", "bars": [1, 1, 2, 1], "steps": [{"t": "识别告警", "d": "AI 抓拍或物联超限"}, {"t": "分级派单", "d": "按严重程度派到责任人"}, {"t": "处置回填", "d": "措施与整改照片"}, {"t": "复核销号", "d": "通过销号，超时升级"}], "stats": [{"v": "20", "k": "今日告警"}, {"v": "14", "k": "工单"}, {"v": "86", "k": "处置率"}], "cols": ["时间", "类型", "严重程度", "状态"], "tagClass": "warn", "rows": [["10:12", "未戴工作帽", "一般", "已推送"], ["10:26", "垃圾桶未加盖", "较重", "已闭环"], ["10:41", "无关人员进入", "严重", "已升级"], ["10:55", "鼠患活动", "较重", "待推送"]]}, {"name": "物联到存证", "short": "物联存证", "bars": [1, 2, 2, 1], "steps": [{"t": "数据采集", "d": "分钟级温湿度采集"}, {"t": "超限告警", "d": "超阈值即告警"}, {"t": "处置恢复", "d": "记录措施与恢复时间"}, {"t": "导出存证", "d": "温控记录与视频留证"}], "stats": [{"v": "12", "k": "传感器"}, {"v": "6", "k": "超限"}, {"v": "88", "k": "在线率"}], "cols": ["传感器", "当前值", "阈值", "状态"], "tagClass": "warn", "rows": [["冷藏-1", "4.2℃", "≤8℃", "正常"], ["冷藏-2", "6.8℃", "≤8℃", "正常"], ["库房-3", "9.5℃", "≤8℃", "超限"], ["冷冻-4", "-18.5℃", "≥-25℃", "正常"]]}];
+var ci=0,ri=0,fi=0,si=0,mt=null;
+function scrollToId(id){var el=document.getElementById(id);if(el)window.scrollTo({top:el.offsetTop-62,behavior:'smooth'});}
+function toggleMenu(){var d=document.getElementById('drawer'),b=document.getElementById('menuBtn');d.classList.toggle('on');b.classList.toggle('on');}
+function renderCap(){var d=MCAP[ci];document.getElementById('mCapBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-check-circle"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mCapTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ci?' on':'')});}
+function pickCap(i){ci=i;renderCap();}
+function renderRole(){var d=MROLE[ri];document.getElementById('mRoleBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-angle-right"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mRoleTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ri?' on':'')});}
+function pickRole(i){ri=i;renderRole();}
+function renderFlow(){var f=MFLOW[fi];document.getElementById('mFlowBody').innerHTML=f.steps.map(function(s,i){return '<div class="m-step"><div class="m-dot'+(i<=si?' on':'')+'">'+(i+1)+'</div><div><b>'+s.t+'</b><span>'+s.d+'</span></div></div>'}).join('');document.querySelectorAll('#mFlowTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===fi?' on':'')});}
+function pickFlow(i){fi=i;si=0;renderFlow();}
+function animateBars(){var b=document.getElementById('mBars');b.innerHTML=MFLOW[fi].bars.map(function(v){return '<div class="m-bar" data-h="'+v+'"><span>'+v+'</span></div>'}).join('');setTimeout(function(){document.querySelectorAll('#mBars .m-bar').forEach(function(el){el.style.height=(el.getAttribute('data-h')*8+18)+'px';});},60);}
+document.addEventListener('DOMContentLoaded',function(){
+  renderCap();renderRole();renderFlow();animateBars();
+  mt=setInterval(function(){si=(si+1)%MFLOW[fi].steps.length;renderFlow();},1800);
+  document.querySelectorAll('.m-drawer a').forEach(function(a){a.addEventListener('click',function(){toggleMenu();});});
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>社会共治与公示系统 · 校园食安共治</title>
+<meta name="keywords" content="陪餐,开放日,膳食委员会,信息公开,投诉举报,满意度,校园食安共治">
+<meta name="description" content="陪餐、开放日、膳食委员会、集中用餐信息公开、投诉举报、满意度与学生监督：九栏目公示、限时办结、匿名保护、结果公开。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1f2d3d;background:#f7fafe;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img,svg{max-width:100%}
+.m-nav{position:sticky;top:0;z-index:100;height:56px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8eff9;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.m-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1b5fbe}
+.m-brand i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);display:inline-block}
+.m-menu-btn{width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.m-menu-btn span{width:20px;height:2px;background:#1b5fbe;border-radius:2px;transition:all .25s}
+.m-menu-btn.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.m-menu-btn.on span:nth-child(2){opacity:0}
+.m-menu-btn.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.m-drawer{position:fixed;top:56px;left:0;right:0;bottom:0;background:#fff;z-index:99;transform:translateX(100%);transition:transform .28s;padding:8px 0;overflow-y:auto}
+.m-drawer.on{transform:none}
+.m-drawer a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:15px;color:#3d4f63;border-bottom:1px solid #f2f6fc}
+.m-hero{background:linear-gradient(150deg,#0f3f8a,#1b5fbe 50%,#45b6d9);color:#fff;padding:26px 18px 30px;position:relative;overflow:hidden}
+.m-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.m-tag{display:inline-block;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.18);font-size:11px}
+.m-hero h1{font-size:24px;line-height:1.35;margin:12px 0 10px;letter-spacing:.5px}
+.m-hero p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.9)}
+.m-btns{display:flex;gap:10px;margin-top:18px}
+.m-btn{flex:1;height:46px;border:0;border-radius:23px;background:#fff;color:#1b5fbe;font-size:14px;font-weight:600}
+.m-btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.m-kpis{display:flex;gap:10px;margin-top:20px}
+.m-kpi{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 6px;text-align:center}
+.m-kpi b{display:block;font-size:18px}
+.m-kpi span{font-size:10px;opacity:.85}
+.m-sec{padding:30px 16px}
+.m-sec.alt{background:#f2f8ff}
+.m-head{text-align:center;margin-bottom:18px}
+.m-head .t{font-size:11px;color:#1b5fbe;background:#e8f2ff;display:inline-block;padding:3px 10px;border-radius:10px}
+.m-head h2{font-size:19px;margin:8px 0 6px;color:#16273b}
+.m-head p{font-size:12px;color:#7d8fa3;line-height:1.7}
+.m-scene{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:3px solid #1b5fbe;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-scene h3{font-size:14px;margin-bottom:6px;color:#16273b}
+.m-scene p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.m-tab{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:20px;background:#fff;border:1px solid #dbe8f9;font-size:13px;color:#4a5c70}
+.m-tab.on{background:#1b5fbe;color:#fff;border-color:#1b5fbe}
+.m-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-card h3{font-size:15px;margin-bottom:8px;color:#16273b}
+.m-card p{font-size:12px;color:#6b7d92;line-height:1.85}
+.m-list{margin-top:10px}
+.m-li{display:flex;gap:8px;font-size:12px;color:#4a5c70;line-height:1.9;padding:6px 0;border-bottom:1px dashed #f0f4f9}
+.m-li i{color:#1b5fbe;margin-top:3px;font-size:11px}
+.m-flow .m-step{display:flex;gap:10px;padding:10px 0}
+.m-dot{width:22px;height:22px;border-radius:50%;background:#e8f2ff;color:#1b5fbe;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:2px}
+.m-dot.on{background:#1b5fbe;color:#fff}
+.m-step b{font-size:13px;color:#16273b}
+.m-step span{display:block;font-size:11px;color:#7d8fa3;margin-top:3px;line-height:1.7}
+.m-bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:14px 0 4px}
+.m-bar{flex:1;background:linear-gradient(180deg,#3d8fe0,#bcd8f8);border-radius:5px 5px 0 0;height:0;transition:height .9s ease}
+.m-bar span{display:block;text-align:center;font-size:10px;color:#7d8fa3;margin-top:-16px}
+.m-tier{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #e8eff9}
+.m-tier.hi{border-color:#bcd8f8;box-shadow:0 8px 20px rgba(27,95,190,.08)}
+.m-tier h3{font-size:14px;color:#16273b;margin-bottom:6px}
+.m-tier p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-libs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-lib{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid #e8eff9}
+.m-lib i{color:#1b5fbe;font-size:16px}
+.m-lib h4{font-size:12px;margin:6px 0 4px}
+.m-lib p{font-size:10px;color:#7d8fa3;line-height:1.6}
+.m-note{background:#eef5ff;border:1px solid #d6e6fb;border-radius:10px;padding:12px 14px;font-size:11px;color:#3d5f8a;line-height:1.9;margin-top:12px}
+.m-footer{background:#0f2743;color:#a8bdd6;padding:24px 16px 20px;font-size:11px;line-height:2}
+.m-footer b{display:block;color:#fff;font-size:13px;margin-bottom:6px}
+.m-footer .row{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.m-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:10px;color:#7d97b6;font-size:10px}
+.m-cta{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:90}
+.m-cta button{width:100%;height:46px;border:0;border-radius:23px;background:linear-gradient(135deg,#1b5fbe,#3d8fe0);color:#fff;font-size:15px}
+.m-space{height:70px}
+</style>
+</head>
+<body>
+
+<div class="m-nav">
+  <div class="m-brand"><i></i><span>社会共治与公示系统</span></div>
+  <button class="m-menu-btn" id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</div>
+<div class="m-drawer" id="drawer"><a href="#m-scenes">应用场景</a><a href="#m-cap">核心能力</a><a href="#m-role">按角色</a><a href="#m-flow">流程演示</a><a href="#m-tier">产品构成</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+
+<section class="m-hero">
+  <span class="m-tag">校园食品安全 · 社会共治</span>
+  <h1>看得到、说得上、评得了</h1>
+  <p>校领导陪餐按排班落实，问题转办到闭环；九个公示栏目缺一栏就提示；投诉限时办结、匿名不可反查；满意度得分与整改承诺一起公示。</p>
+  <div class="m-btns"><button class="m-btn" onclick="scrollToId('m-flow')">看流程</button><button class="m-btn ghost" onclick="scrollToId('m-cap')">看能力</button></div>
+  <div class="m-kpis"><div class="m-kpi"><b>7类</b><span>业务模块</span></div><div class="m-kpi"><b>9个</b><span>公示栏目</span></div><div class="m-kpi"><b>100%</b><span>投诉可反馈</span></div></div>
+</section>
+
+<section class="m-sec" id="m-scenes">
+  <div class="m-head"><span class="t">应用场景</span><h2>四个高频场景，家长天天在看</h2><p>从陪餐到满意度，事事有回音</p></div>
+  <div class="m-scene"><h3>陪餐发现菜品偏咸</h3><p>陪餐记录填写问题，转办食堂并设整改期限。</p></div><div class="m-scene"><h3>开放日报名</h3><p>发布场次与名额，家长报名审核后发入校凭证。</p></div><div class="m-scene"><h3>匿名投诉办理</h3><p>多渠道受理，限时办结，匿名不可反查。</p></div><div class="m-scene"><h3>学期满意度</h3><p>多维度问卷匿名填写，得分与承诺同页公示。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-cap">
+  <div class="m-head"><span class="t">核心能力</span><h2>三组能力，一套主数据</h2><p>学校维护一次，监管与公示同步取用</p></div>
+  <div class="m-tabs" id="mCapTabs"><div class="m-tab" onclick="pickCap(0)">参与共治</div><div class="m-tab" onclick="pickCap(1)">议事公示</div><div class="m-tab" onclick="pickCap(2)">反馈监督</div></div>
+  <div class="m-card" id="mCapBody"></div>
+</section>
+
+<section class="m-sec" id="m-role">
+  <div class="m-head"><span class="t">按角色</span><h2>三类角色，各办各的</h2><p>数据范围按角色收敛</p></div>
+  <div class="m-tabs" id="mRoleTabs"><div class="m-tab" onclick="pickRole(0)">家长</div><div class="m-tab" onclick="pickRole(1)">学校管理员</div><div class="m-tab" onclick="pickRole(2)">校领导</div></div>
+  <div class="m-card" id="mRoleBody"></div>
+</section>
+
+<section class="m-sec alt" id="m-flow">
+  <div class="m-head"><span class="t">流程演示</span><h2>两个高频场景</h2><p>模拟数据，仅说明流程与判定</p></div>
+  <div class="m-tabs" id="mFlowTabs"><div class="m-tab" onclick="pickFlow(0)">陪餐</div><div class="m-tab" onclick="pickFlow(1)">投诉</div></div>
+  <div class="m-card m-flow"><div id="mFlowBody"></div></div>
+  <div class="m-card" style="margin-top:10px"><div class="m-bars" id="mBars"></div><p style="font-size:11px;color:#7d8fa3">各环节平均处理时长（模拟值，单位：小时）</p></div>
+</section>
+
+<section class="m-sec" id="m-tier">
+  <div class="m-head"><span class="t">产品构成</span><h2>三层一体</h2><p>底座 + 工作台 + 本套件</p></div>
+  <div class="m-tier"><h3>AI 中台</h3><p>统一公示口径与回复话术，沉淀共治问答。</p></div><div class="m-tier"><h3>DSH 工作台</h3><p>需求、设计、生成、发布一条链。</p></div><div class="m-tier hi"><h3>社会共治与公示系统</h3><p>陪餐、开放日、议事、公示、投诉与满意度一站管清。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-libs">
+  <div class="m-head"><span class="t">业务用户能力</span><h2>业务人员也能自动化</h2><p>授权范围内组合五个库</p></div>
+  <div class="m-libs"><div class="m-lib"><i class="fa fa-book"></i><h4>知识库</h4><p>公示口径与回复问答</p></div><div class="m-lib"><i class="fa fa-bolt"></i><h4>SKILL 技能库</h4><p>复用完整度核查技能</p></div><div class="m-lib"><i class="fa fa-comment-dots"></i><h4>提示词模板库</h4><p>生成回复与通报草稿</p></div><div class="m-lib"><i class="fa fa-plug"></i><h4>MCP 工具库</h4><p>连接公众号与家长端</p></div><div class="m-lib"><i class="fa fa-project-diagram"></i><h4>SOP 工作流程库</h4><p>投诉办理编成流程</p></div></div>
+  <div class="m-note">知识与技能的发布、MCP 工具接入、SOP 上线由平台侧治理，不能绕过权限。</div>
+</section>
+
+<section class="m-sec" id="m-bound">
+  <div class="m-head"><span class="t">边界</span><h2>能力与边界都说清楚</h2><p>只写做到的能力，边界一并说明</p></div>
+  <div class="m-card"><div class="m-li"><i class="fa fa-info-circle"></i><span><b>AI 中台边界</b>：回复内容需人工核对后发出。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>DSH 工作台边界</b>：负责交付与运行，不替代学校管理与执法。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>本套件边界</b>：不生产业务数据；投诉只做流程与回复；不展示投诉人信息。</span></div></div>
+  <div class="m-note">实施须知：套件不打包角色与权限数据；家长端是否独立小程序待定；公示是否对接教育部门统一平台待定。</div>
+</section>
+
+<footer class="m-footer">
+  <b>社会共治与公示系统</b>
+  <div>陪餐、开放日、膳食委员会、集中用餐信息公开、投诉举报、满意度与学生监督。</div>
+  <div class="row"><a href="#m-cap">核心能力</a><a href="#m-flow">流程演示</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+  <div class="m-copy">© 2026 社会共治与公示系统 · 本页面不包含真实业务数据</div>
+</footer>
+<div class="m-space"></div>
+<div class="m-cta"><button onclick="scrollToId('m-flow')">预约演示</button></div>
+
+<script>
+var MCAP=[{"name": "参与共治层", "menu": "参与共治", "desc": "陪餐与开放日，让家长进得来。", "items": ["校领导陪餐排班与公示", "陪餐记录、问题转办与整改", "开放日场次、名额与报名审核", "家长陪餐评价与回复"]}, {"name": "议事与公示层", "menu": "议事公示", "desc": "大事集体议、信息按栏目公开。", "items": ["膳食委员会名单与分工", "议题征集、会议与决议落实", "九个公示栏目配置与发布", "完整度与及时率核查"]}, {"name": "反馈与监督层", "menu": "反馈监督", "desc": "投诉有人办、满意度连着整改。", "items": ["多渠道投诉与匿名保护", "限时办结与超时催办", "多维度满意度问卷", "学生监督员与科普活动"]}],MROLE=[{"name": "家长", "desc": "报名、投诉、填问卷、看公示。", "items": ["报名开放日", "提交投诉并查进度", "填写满意度问卷"]}, {"name": "学校管理员", "desc": "排班、发布公示、办理投诉。", "items": ["排陪餐班并公示", "维护九个公示栏目", "办理投诉与统计"]}, {"name": "校领导", "desc": "按排班陪餐并督办。", "items": ["现场陪餐记录", "督办问题整改", "查看共治数据"]}],MFLOW=[{"name": "陪餐闭环", "short": "陪餐", "bars": [1, 1, 2, 1], "steps": [{"t": "排班公示", "d": "按周排班并向家长公示"}, {"t": "现场陪餐", "d": "检查菜品、卫生与秩序"}, {"t": "问题转办", "d": "登记问题与整改期限"}, {"t": "整改回填", "d": "结果回填并闭环"}], "stats": [{"v": "12", "k": "陪餐记录"}, {"v": "9", "k": "公示栏目"}, {"v": "4.3", "k": "满意度"}], "cols": ["日期", "陪餐人", "问题", "状态"], "tagClass": "warn", "rows": [["10-21", "副校长", "菜品偏咸", "问题已闭环"], ["10-22", "校长", "无异常", "已提交"], ["10-23", "书记", "餐盘回收处积水", "问题已闭环"], ["10-24", "园长", "无异常", "待提交"]]}, {"name": "投诉到办结", "short": "投诉", "bars": [1, 2, 3, 1], "steps": [{"t": "提交投诉", "d": "小程序或二维码提交"}, {"t": "受理分办", "d": "按对象分办到责任人"}, {"t": "核查处理", "d": "限时核查并回复"}, {"t": "归档通报", "d": "归档并纳入典型通报"}], "stats": [{"v": "14", "k": "投诉"}, {"v": "3", "k": "待办"}, {"v": "86", "k": "办结率"}], "cols": ["编号", "来源", "对象", "状态"], "tagClass": "warn", "rows": [["TEST-TS-0001", "小程序", "1号食堂", "已回复"], ["TEST-TS-0002", "二维码", "2号食堂", "办理中"], ["TEST-TS-0003", "电话", "1号食堂", "待受理"], ["TEST-TS-0004", "意见箱", "2号食堂", "已归档"]]}];
+var ci=0,ri=0,fi=0,si=0,mt=null;
+function scrollToId(id){var el=document.getElementById(id);if(el)window.scrollTo({top:el.offsetTop-62,behavior:'smooth'});}
+function toggleMenu(){var d=document.getElementById('drawer'),b=document.getElementById('menuBtn');d.classList.toggle('on');b.classList.toggle('on');}
+function renderCap(){var d=MCAP[ci];document.getElementById('mCapBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-check-circle"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mCapTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ci?' on':'')});}
+function pickCap(i){ci=i;renderCap();}
+function renderRole(){var d=MROLE[ri];document.getElementById('mRoleBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-angle-right"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mRoleTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ri?' on':'')});}
+function pickRole(i){ri=i;renderRole();}
+function renderFlow(){var f=MFLOW[fi];document.getElementById('mFlowBody').innerHTML=f.steps.map(function(s,i){return '<div class="m-step"><div class="m-dot'+(i<=si?' on':'')+'">'+(i+1)+'</div><div><b>'+s.t+'</b><span>'+s.d+'</span></div></div>'}).join('');document.querySelectorAll('#mFlowTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===fi?' on':'')});}
+function pickFlow(i){fi=i;si=0;renderFlow();}
+function animateBars(){var b=document.getElementById('mBars');b.innerHTML=MFLOW[fi].bars.map(function(v){return '<div class="m-bar" data-h="'+v+'"><span>'+v+'</span></div>'}).join('');setTimeout(function(){document.querySelectorAll('#mBars .m-bar').forEach(function(el){el.style.height=(el.getAttribute('data-h')*8+18)+'px';});},60);}
+document.addEventListener('DOMContentLoaded',function(){
+  renderCap();renderRole();renderFlow();animateBars();
+  mt=setInterval(function(){si=(si+1)%MFLOW[fi].steps.length;renderFlow();},1800);
+  document.querySelectorAll('.m-drawer a').forEach(function(a){a.addEventListener('click',function(){toggleMenu();});});
+});
+</script>
+
+</body>
+</html>

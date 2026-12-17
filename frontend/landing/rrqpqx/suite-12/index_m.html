@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>应急处置系统 · 校园食安应急</title>
+<meta name="keywords" content="应急预案,应急演练,事件上报,处置时间轴,留样调取,复盘整改,校园食安应急">
+<meta name="description" content="预案与联系人一键调取、每学期演练、事件 2 小时内初报、处置按环节留痕、留样到检测可追、复盘进案例库。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#1f2d3d;background:#f7fafe;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img,svg{max-width:100%}
+.m-nav{position:sticky;top:0;z-index:100;height:56px;background:rgba(255,255,255,.96);border-bottom:1px solid #e8eff9;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.m-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1b5fbe}
+.m-brand i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#1b5fbe,#45b6d9);display:inline-block}
+.m-menu-btn{width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.m-menu-btn span{width:20px;height:2px;background:#1b5fbe;border-radius:2px;transition:all .25s}
+.m-menu-btn.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.m-menu-btn.on span:nth-child(2){opacity:0}
+.m-menu-btn.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.m-drawer{position:fixed;top:56px;left:0;right:0;bottom:0;background:#fff;z-index:99;transform:translateX(100%);transition:transform .28s;padding:8px 0;overflow-y:auto}
+.m-drawer.on{transform:none}
+.m-drawer a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-size:15px;color:#3d4f63;border-bottom:1px solid #f2f6fc}
+.m-hero{background:linear-gradient(150deg,#0f3f8a,#1b5fbe 50%,#45b6d9);color:#fff;padding:26px 18px 30px;position:relative;overflow:hidden}
+.m-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.m-tag{display:inline-block;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.18);font-size:11px}
+.m-hero h1{font-size:24px;line-height:1.35;margin:12px 0 10px;letter-spacing:.5px}
+.m-hero p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.9)}
+.m-btns{display:flex;gap:10px;margin-top:18px}
+.m-btn{flex:1;height:46px;border:0;border-radius:23px;background:#fff;color:#1b5fbe;font-size:14px;font-weight:600}
+.m-btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.m-kpis{display:flex;gap:10px;margin-top:20px}
+.m-kpi{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 6px;text-align:center}
+.m-kpi b{display:block;font-size:18px}
+.m-kpi span{font-size:10px;opacity:.85}
+.m-sec{padding:30px 16px}
+.m-sec.alt{background:#f2f8ff}
+.m-head{text-align:center;margin-bottom:18px}
+.m-head .t{font-size:11px;color:#1b5fbe;background:#e8f2ff;display:inline-block;padding:3px 10px;border-radius:10px}
+.m-head h2{font-size:19px;margin:8px 0 6px;color:#16273b}
+.m-head p{font-size:12px;color:#7d8fa3;line-height:1.7}
+.m-scene{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:3px solid #1b5fbe;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-scene h3{font-size:14px;margin-bottom:6px;color:#16273b}
+.m-scene p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.m-tab{flex:0 0 auto;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:20px;background:#fff;border:1px solid #dbe8f9;font-size:13px;color:#4a5c70}
+.m-tab.on{background:#1b5fbe;color:#fff;border-color:#1b5fbe}
+.m-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(27,95,190,.06)}
+.m-card h3{font-size:15px;margin-bottom:8px;color:#16273b}
+.m-card p{font-size:12px;color:#6b7d92;line-height:1.85}
+.m-list{margin-top:10px}
+.m-li{display:flex;gap:8px;font-size:12px;color:#4a5c70;line-height:1.9;padding:6px 0;border-bottom:1px dashed #f0f4f9}
+.m-li i{color:#1b5fbe;margin-top:3px;font-size:11px}
+.m-flow .m-step{display:flex;gap:10px;padding:10px 0}
+.m-dot{width:22px;height:22px;border-radius:50%;background:#e8f2ff;color:#1b5fbe;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:2px}
+.m-dot.on{background:#1b5fbe;color:#fff}
+.m-step b{font-size:13px;color:#16273b}
+.m-step span{display:block;font-size:11px;color:#7d8fa3;margin-top:3px;line-height:1.7}
+.m-bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:14px 0 4px}
+.m-bar{flex:1;background:linear-gradient(180deg,#3d8fe0,#bcd8f8);border-radius:5px 5px 0 0;height:0;transition:height .9s ease}
+.m-bar span{display:block;text-align:center;font-size:10px;color:#7d8fa3;margin-top:-16px}
+.m-tier{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #e8eff9}
+.m-tier.hi{border-color:#bcd8f8;box-shadow:0 8px 20px rgba(27,95,190,.08)}
+.m-tier h3{font-size:14px;color:#16273b;margin-bottom:6px}
+.m-tier p{font-size:12px;color:#6b7d92;line-height:1.8}
+.m-libs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-lib{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid #e8eff9}
+.m-lib i{color:#1b5fbe;font-size:16px}
+.m-lib h4{font-size:12px;margin:6px 0 4px}
+.m-lib p{font-size:10px;color:#7d8fa3;line-height:1.6}
+.m-note{background:#eef5ff;border:1px solid #d6e6fb;border-radius:10px;padding:12px 14px;font-size:11px;color:#3d5f8a;line-height:1.9;margin-top:12px}
+.m-footer{background:#0f2743;color:#a8bdd6;padding:24px 16px 20px;font-size:11px;line-height:2}
+.m-footer b{display:block;color:#fff;font-size:13px;margin-bottom:6px}
+.m-footer .row{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.m-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:10px;color:#7d97b6;font-size:10px}
+.m-cta{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:90}
+.m-cta button{width:100%;height:46px;border:0;border-radius:23px;background:linear-gradient(135deg,#1b5fbe,#3d8fe0);color:#fff;font-size:15px}
+.m-space{height:70px}
+</style>
+</head>
+<body>
+
+<div class="m-nav">
+  <div class="m-brand"><i></i><span>应急处置系统</span></div>
+  <button class="m-menu-btn" id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</div>
+<div class="m-drawer" id="drawer"><a href="#m-scenes">应用场景</a><a href="#m-cap">核心能力</a><a href="#m-role">按角色</a><a href="#m-flow">流程演示</a><a href="#m-tier">产品构成</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+
+<section class="m-hero">
+  <span class="m-tag">校园食品安全 · 应急处置</span>
+  <h1>事发不慌，事后说得清</h1>
+  <p>上报页首屏就是当前场景的预案与联系人，电话可直接拨；初报 2 小时时限自动计时；送医、留样封存、停餐未登记不允许终报；留样按餐次检索送检并绑定事件。</p>
+  <div class="m-btns"><button class="m-btn" onclick="scrollToId('m-flow')">看流程</button><button class="m-btn ghost" onclick="scrollToId('m-cap')">看能力</button></div>
+  <div class="m-kpis"><div class="m-kpi"><b>5类</b><span>业务模块</span></div><div class="m-kpi"><b>2小时</b><span>初报时限</span></div><div class="m-kpi"><b>100%</b><span>处置可追溯</span></div></div>
+</section>
+
+<section class="m-sec" id="m-scenes">
+  <div class="m-head"><span class="t">应用场景</span><h2>四个关键场景，演练时就练会</h2><p>从上报到复盘，一条时间轴</p></div>
+  <div class="m-scene"><h3>餐后群体不适</h3><p>手机 3 分钟完成初报，自动分级并推送。</p></div><div class="m-scene"><h3>处置按环节执行</h3><p>送医、留样封存、停餐、消杀、家长告知。</p></div><div class="m-scene"><h3>留样封存送检</h3><p>按餐次检索留样，结果与事件绑定。</p></div><div class="m-scene"><h3>复盘入库</h3><p>原因分析、整改跟踪、脱敏案例归档。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-cap">
+  <div class="m-head"><span class="t">核心能力</span><h2>三组能力，一套主数据</h2><p>学校维护一次，监管与公示同步取用</p></div>
+  <div class="m-tabs" id="mCapTabs"><div class="m-tab" onclick="pickCap(0)">准备</div><div class="m-tab" onclick="pickCap(1)">响应</div><div class="m-tab" onclick="pickCap(2)">调查复盘</div></div>
+  <div class="m-card" id="mCapBody"></div>
+</section>
+
+<section class="m-sec" id="m-role">
+  <div class="m-head"><span class="t">按角色</span><h2>三类角色，各办各的</h2><p>数据范围按角色收敛</p></div>
+  <div class="m-tabs" id="mRoleTabs"><div class="m-tab" onclick="pickRole(0)">发现人</div><div class="m-tab" onclick="pickRole(1)">校长</div><div class="m-tab" onclick="pickRole(2)">教育行政部门</div></div>
+  <div class="m-card" id="mRoleBody"></div>
+</section>
+
+<section class="m-sec alt" id="m-flow">
+  <div class="m-head"><span class="t">流程演示</span><h2>两个高频场景</h2><p>模拟数据，仅说明流程与判定</p></div>
+  <div class="m-tabs" id="mFlowTabs"><div class="m-tab" onclick="pickFlow(0)">上报</div><div class="m-tab" onclick="pickFlow(1)">留样复盘</div></div>
+  <div class="m-card m-flow"><div id="mFlowBody"></div></div>
+  <div class="m-card" style="margin-top:10px"><div class="m-bars" id="mBars"></div><p style="font-size:11px;color:#7d8fa3">各环节平均处理时长（模拟值，单位：小时）</p></div>
+</section>
+
+<section class="m-sec" id="m-tier">
+  <div class="m-head"><span class="t">产品构成</span><h2>三层一体</h2><p>底座 + 工作台 + 本套件</p></div>
+  <div class="m-tier"><h3>AI 中台</h3><p>统一预案模板、分级标准与告知话术。</p></div><div class="m-tier"><h3>DSH 工作台</h3><p>需求、设计、生成、发布一条链。</p></div><div class="m-tier hi"><h3>应急处置系统</h3><p>预案、演练、上报、处置、留样与复盘一站管清。</p></div>
+</section>
+
+<section class="m-sec alt" id="m-libs">
+  <div class="m-head"><span class="t">业务用户能力</span><h2>业务人员也能自动化</h2><p>授权范围内组合五个库</p></div>
+  <div class="m-libs"><div class="m-lib"><i class="fa fa-book"></i><h4>知识库</h4><p>分级标准与告知话术</p></div><div class="m-lib"><i class="fa fa-bolt"></i><h4>SKILL 技能库</h4><p>复用初报与评估技能</p></div><div class="m-lib"><i class="fa fa-comment-dots"></i><h4>提示词模板库</h4><p>生成告知与终报草稿</p></div><div class="m-lib"><i class="fa fa-plug"></i><h4>MCP 工具库</h4><p>连接短号平台与上报系统</p></div><div class="m-lib"><i class="fa fa-project-diagram"></i><h4>SOP 工作流程库</h4><p>应急流程编成 SOP</p></div></div>
+  <div class="m-note">知识与技能的发布、MCP 工具接入、SOP 上线由平台侧治理，不能绕过权限。</div>
+</section>
+
+<section class="m-sec" id="m-bound">
+  <div class="m-head"><span class="t">边界</span><h2>能力与边界都说清楚</h2><p>只写做到的能力，边界一并说明</p></div>
+  <div class="m-card"><div class="m-li"><i class="fa fa-info-circle"></i><span><b>AI 中台边界</b>：结论以专业机构与官方发布为准。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>DSH 工作台边界</b>：负责交付与运行，不替代现场指挥与执法。</span></div><div class="m-li"><i class="fa fa-info-circle"></i><span><b>本套件边界</b>：不含医疗救治与处罚；公示不出患者信息；未对接卫健系统。</span></div></div>
+  <div class="m-note">实施须知：套件不打包角色与权限数据；事件分级是否属地统一待确认；初报提醒的定时任务需在部署环境启用。</div>
+</section>
+
+<footer class="m-footer">
+  <b>应急处置系统</b>
+  <div>应急预案与组织、应急演练、事件报告与处置、留样调取与检测、复盘整改与案例库。</div>
+  <div class="row"><a href="#m-cap">核心能力</a><a href="#m-flow">流程演示</a><a href="#m-libs">业务用户能力</a><a href="#m-bound">边界说明</a></div>
+  <div class="m-copy">© 2026 应急处置系统 · 本页面不包含真实业务数据</div>
+</footer>
+<div class="m-space"></div>
+<div class="m-cta"><button onclick="scrollToId('m-flow')">预约演示</button></div>
+
+<script>
+var MCAP=[{"name": "准备层", "menu": "准备", "desc": "预案在手、联系人能打通。", "items": ["分级预案与场景指引", "指挥组织与职责", "联系人一键拨号", "版本管理与到期修订"]}, {"name": "响应层", "menu": "响应", "desc": "报得快、处置全。", "items": ["手机快速上报与自动分级", "初报续报终报与时限提醒", "处置环节时间轴", "家长告知与信息发布"]}, {"name": "调查与复盘层", "menu": "调查复盘", "desc": "留样能追、经验能留。", "items": ["留样封存与送检登记", "检测结果绑定事件", "原因分析与责任认定", "整改跟踪与案例入库"]}],MROLE=[{"name": "发现人", "desc": "一线第一时间上报。", "items": ["首屏一键上报", "查看处置指引", "拨打应急电话"]}, {"name": "校长", "desc": "启动响应、指挥与终报。", "items": ["查看事件与时间轴", "指挥处置", "审核终报"]}, {"name": "教育行政部门", "desc": "接收报告、督办整改。", "items": ["查看辖区事件", "督办处置", "查看复盘结果"]}],MFLOW=[{"name": "上报到终报", "short": "上报", "bars": [1, 1, 2, 1], "steps": [{"t": "快速上报", "d": "4 个要点完成初报"}, {"t": "自动分级", "d": "按人数建议等级"}, {"t": "按环节处置", "d": "送医封存停餐消杀"}, {"t": "终报与归档", "d": "关键环节齐方可终报"}], "stats": [{"v": "10", "k": "事件"}, {"v": "18", "k": "处置记录"}, {"v": "3", "k": "关键环节"}], "cols": ["事件", "等级", "发病", "状态"], "tagClass": "warn", "rows": [["TEST-SJ-0001", "一般", "3", "已终报"], ["TEST-SJ-0002", "较大", "12", "续报中"], ["TEST-SJ-0003", "重大", "28", "已初报"], ["TEST-SJ-0004", "一般", "3", "待上报"]]}, {"name": "留样到复盘", "short": "留样复盘", "bars": [1, 1, 1, 2], "steps": [{"t": "检索留样", "d": "按餐次检索封存"}, {"t": "送检登记", "d": "机构与报告编号"}, {"t": "结果绑定", "d": "检测结果绑事件"}, {"t": "复盘入库", "d": "整改与案例脱敏归档"}], "stats": [{"v": "8", "k": "留样批次"}, {"v": "6", "k": "复盘"}, {"v": "6", "k": "演练"}], "cols": ["批次", "机构", "结果", "状态"], "tagClass": "warn", "rows": [["TEST-LY-001", "疾控中心", "待出结果", "已送检"], ["TEST-LY-002", "疾控中心", "未检出", "已出结果"], ["TEST-LY-003", "疾控中心", "检出致病菌", "已出结果"], ["TEST-LY-004", "疾控中心", "—", "待调取"]]}];
+var ci=0,ri=0,fi=0,si=0,mt=null;
+function scrollToId(id){var el=document.getElementById(id);if(el)window.scrollTo({top:el.offsetTop-62,behavior:'smooth'});}
+function toggleMenu(){var d=document.getElementById('drawer'),b=document.getElementById('menuBtn');d.classList.toggle('on');b.classList.toggle('on');}
+function renderCap(){var d=MCAP[ci];document.getElementById('mCapBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-check-circle"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mCapTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ci?' on':'')});}
+function pickCap(i){ci=i;renderCap();}
+function renderRole(){var d=MROLE[ri];document.getElementById('mRoleBody').innerHTML='<h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="m-list">'+d.items.map(function(x){return '<div class="m-li"><i class="fa fa-angle-right"></i><span>'+x+'</span></div>'}).join('')+'</div>';document.querySelectorAll('#mRoleTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===ri?' on':'')});}
+function pickRole(i){ri=i;renderRole();}
+function renderFlow(){var f=MFLOW[fi];document.getElementById('mFlowBody').innerHTML=f.steps.map(function(s,i){return '<div class="m-step"><div class="m-dot'+(i<=si?' on':'')+'">'+(i+1)+'</div><div><b>'+s.t+'</b><span>'+s.d+'</span></div></div>'}).join('');document.querySelectorAll('#mFlowTabs .m-tab').forEach(function(t,i){t.className='m-tab'+(i===fi?' on':'')});}
+function pickFlow(i){fi=i;si=0;renderFlow();}
+function animateBars(){var b=document.getElementById('mBars');b.innerHTML=MFLOW[fi].bars.map(function(v){return '<div class="m-bar" data-h="'+v+'"><span>'+v+'</span></div>'}).join('');setTimeout(function(){document.querySelectorAll('#mBars .m-bar').forEach(function(el){el.style.height=(el.getAttribute('data-h')*8+18)+'px';});},60);}
+document.addEventListener('DOMContentLoaded',function(){
+  renderCap();renderRole();renderFlow();animateBars();
+  mt=setInterval(function(){si=(si+1)%MFLOW[fi].steps.length;renderFlow();},1800);
+  document.querySelectorAll('.m-drawer a').forEach(function(a){a.addEventListener('click',function(){toggleMenu();});});
+});
+</script>
+
+</body>
+</html>
